@@ -1,0 +1,1 @@
+Explicación y diagramas relacionados con el proyecto.
