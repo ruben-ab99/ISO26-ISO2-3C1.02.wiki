@@ -1,6 +1,6 @@
 <div align="center">
   <!-- Aquí puedes meter el logo oficial de la ESI/UCLM o uno guapo que hagáis vosotros -->
-  <img src="https://esi.uclm.es/assets/uploads/2022/03/LogoESI_cabecera-1-1.png" width="400" alt="Logo ESI UCLM">
+  <img src="https://esi.uclm.es/assets/uploads/2022/03/LogoESI_cabecera-1-1.png" width="200" alt="Logo ESI UCLM">
   
   # 🏥 Sistema Integral de Gestión de Radiodiagnóstico (SESCAM)
   **Equipo 3C1.02 - Ingeniería del Software II (Curso 2026/27)**
