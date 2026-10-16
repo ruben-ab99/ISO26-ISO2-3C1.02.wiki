@@ -1,8 +1,26 @@
 <div align="center">
-  <img src="https://esi.uclm.es/assets/uploads/2022/03/LogoESI_cabecera-1-1.png" width="200" alt="Logo ESI UCLM">
+  <table style="border: none;">
+    <tr>
+      <td align="center" style="border: none;">
+        <img src="https://esi.uclm.es/wp-content/uploads/2021/04/Logo-ESI-UCLM-Fondo-Blanco.png" width="300" alt="Logo ESI UCLM">
+      </td>
+      <td align="center" style="border: none; padding: 0 40px;">
+         <!-- Espacio en blanco para separar -->
+      </td>
+      <td align="center" style="border: none;">
+        <img src="https://sanidad.castillalamancha.es/sites/sanidad.castillalamancha.es/files/logo_sescam_color.png" width="300" alt="Logo SESCAM">
+      </td>
+    </tr>
+  </table>
+
+  <br>
+
+  # 🏥 Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica
+  ### ⚕️ Servicio de Salud de Castilla-La Mancha (SESCAM)
   
-  # 🏥 Sistema Integral de Gestión de Radiodiagnóstico (SESCAM)
-  **Equipo 3C1.02 - Ingeniería del Software II (Curso 2026/27)**
+  **Equipo 3C1.02** | Ingeniería del Software II (Curso 2026/27)
+
+  <br>
 </div>
 
 ---
