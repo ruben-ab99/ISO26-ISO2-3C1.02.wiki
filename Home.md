@@ -5,7 +5,6 @@
         <img src="https://esi.uclm.es/assets/uploads/2022/03/LogoESI_cabecera-1-1.png" width="300" alt="Logo ESI UCLM">
       </td>
       <td align="center" style="border: none; padding: 0 40px;">
-         <!-- Espacio en blanco para separar -->
       </td>
       <td align="center" style="border: none;">
         <img src="https://11defebrero.org/wp-content/uploads/2017/02/socio-universidad-de-castilla-la-mancha.png?w=640" width="300" alt="Logo SESCAM">
