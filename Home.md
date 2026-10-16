@@ -47,7 +47,3 @@ El proyecto se desarrolla simulando un entorno profesional real, aplicando el **
 | :---: | :---: | :---: |
 | **[[Actas de reuniones]]** | **[[Autoevaluación y experiencia]]** | **[[Equipo Y Roles]]** |
 | *Acuerdos, issues y trazabilidad* | *Críticas y lecciones aprendidas* | *Reparto de responsabilidades* |
-
----
-
-> **💡 Nota de Desarrollo:** El código base y los componentes modulares Maven se gestionan estrictamente mediante *Git Flow*. Ningún commit irá a `main` sin su correspondiente *Pull Request* revisada.
