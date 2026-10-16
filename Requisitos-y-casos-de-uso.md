@@ -1,6 +1,6 @@
 # 📋 Requisitos y Especificación de Casos de Uso
 
-En base al catálogo de requisitos del SESCAM, se ha establecido la arquitectura funcional del sistema. Siguiendo las directrices del proyecto para simplificar la planificación en el Proceso Unificado de Desarrollo (PUD), mantenemos una relación **1:1 entre Requisitos Funcionales (RF) y Casos de Uso (CDU)**.
+En base al catálogo de requisitos del SESCAM, se ha establecido la arquitectura funcional del sistema. Siguiendo las directrices del proyecto para simplificar la planificación en el Proceso Unificado de Desarrollo (PUD), mantenemos una **relación direccional entre Requisitos Funcionales (RF) y Casos de Uso (CDU) (1 Requisito == 1 Caso de Uso)**.
 
 ## 👥 1. Actor: Paciente
 | ID | Caso de Uso | Descripción |
