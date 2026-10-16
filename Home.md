@@ -1,5 +1,4 @@
 <div align="center">
-  <!-- Aquí puedes meter el logo oficial de la ESI/UCLM o uno guapo que hagáis vosotros -->
   <img src="https://esi.uclm.es/assets/uploads/2022/03/LogoESI_cabecera-1-1.png" width="200" alt="Logo ESI UCLM">
   
   # 🏥 Sistema Integral de Gestión de Radiodiagnóstico (SESCAM)
