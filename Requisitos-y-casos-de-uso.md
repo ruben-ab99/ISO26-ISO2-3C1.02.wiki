@@ -84,7 +84,7 @@ Representa los actores humanos del sistema (Paciente, Médico, Admisión, Admini
 
 Para la auditoría y verificación del modelo nativo de la capa cliente en **Visual Paradigm**, se facilita el enlace directo de descarga del archivo de proyecto:
 
-* 📄 [Descargar Modelo de Requisitos y Casos de Uso - Cliente (.vpp)](files/usuario/Modelo_Cliente.vpp)
+* 📄 [Descargar Modelo de Requisitos y Casos de Uso - Cliente (.vpp)](https://raw.githubusercontent.com/wiki/ruben-ab99/ISO26-ISO2-3C1.02/diagramas/Diagramas%20para%20cliente.vpp)
 
 
 
