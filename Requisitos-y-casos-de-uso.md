@@ -76,7 +76,7 @@ Se ha formalizado el catálogo de requisitos funcionales (RF) del cliente en not
 
 Representa los actores humanos del sistema (Paciente, Médico, Admisión, Administrador) y sus fronteras de interacción con las distintas aplicaciones cliente (Web, Escritorio y Móvil), especificando las relaciones de extensión (`<<extend>>`) e inclusión (`<<include>>`).
 
-![Diagrama de Casos de Uso - Cliente](images/usuario/casos_uso_cliente.png)
+![Diagrama de Casos de Uso - Cliente](https://github.com/user-attachments/assets/3e70dcc8-23a0-4e39-ae58-ca22c5558663)
 
 ---
 
@@ -85,3 +85,7 @@ Representa los actores humanos del sistema (Paciente, Médico, Admisión, Admini
 Para la auditoría y verificación del modelo nativo de la capa cliente en **Visual Paradigm**, se facilita el enlace directo de descarga del archivo de proyecto:
 
 * 📄 [Descargar Modelo de Requisitos y Casos de Uso - Cliente (.vpp)](files/usuario/Modelo_Cliente.vpp)
+
+
+
+
