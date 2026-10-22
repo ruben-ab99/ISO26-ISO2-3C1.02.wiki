@@ -4,5 +4,5 @@ En esta sección se documentan todas las reuniones de coordinación del equipo 3
 
 | 📅 Acta 1 | 📅 Acta 2 | 
 | :---: | :---: |
-| [Reunión de Arranque](Actas-de-reuniones/Acta-1) | *[25/10/26]* |
+| [Reunión de Arranque](Acta-1) | *[25/10/26]* |
 | *Roles, Maven y Git Flow* | *Pendiente* |
