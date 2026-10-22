@@ -1,1 +1,32 @@
-Vacío
+# ⏳ ACTAS DE REUNIONES Y DECISIONES
+
+Aquí se documentan todas las reuniones de coordinación del equipo 3C1.02. El registro de estos compromisos garantiza la trazabilidad exigida por el PUD.
+
+---
+
+## 📝 Acta Nº 1 - Reunión de Arranque (Kick-off)
+
+*   **Fecha:** 18/10/2026
+*   **Hora de inicio:** 22:06 | **Hora de fin:** 22:27
+*   **Modalidad:** Online (Discord)
+*   **Asistentes:** Rubén Alamino, Álvaro Meléndez, Javier Casasola, Raúl Martínez, Silviu-Daniel Zamfir.
+*   **Ausentes:** Álvaro Martinez.
+
+### 🎯 Orden del Día (Temas Tratados)
+1. Reparto inicial de roles técnicos y de gestión del equipo.
+2. Establecimiento de un horario fijo para la coordinación semanal.
+3. Revisión del estado del repositorio y configuración pendiente en GitHub (Tablero Kanban).
+4. Planificación del objetivo para la próxima reunión.
+
+### 🤝 Decisiones y Compromisos Adquiridos
+
+| Responsable(s) | Decisión / Tarea Acordada | Fecha / Límite |
+| :--- | :--- | :--- |
+| **Todo el equipo** | **Reunión semanal fija:** Se acuerda realizar las reuniones de seguimiento todos los domingos. | Domingos a las 13:00 |
+| **Raúl y Silviu** | **Rol asignado:** Expertos en Maven. Se encargarán de la configuración base del proyecto multimódulo. | Transversal |
+| **Álvaro y Javier** | **Rol asignado:** Expertos en GitHub. Se encargarán de configurar el tablero Kanban (Projects) y velar por Git Flow. | Transversal |
+| **Rubén** | **Rol asignado:** Coordinación. (Mantenimiento de la documentación estructural). | Transversal |
+| **Alvaro** | **Rol asignado:** Secretario. (redactar las actas de las reuniones, documentar decisiones y compromisos del equipo). | Transversal |
+
+### 📌 Notas Adicionales
+*   *Nota metodológica:* Se recuerda a los expertos en GitHub que la gestión de ramas debe seguir Git Flow estrictamente, bloqueando los commits directos a `main` y exigiendo Pull Requests.
