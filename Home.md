@@ -45,5 +45,5 @@ El proyecto se desarrolla simulando un entorno profesional real, aplicando el **
 
 | 📋 Control de Reuniones | 🧠 Calidad y Cierre | 🧑‍💻 Estructura Humana |
 | :---: | :---: | :---: |
-| [Actas de reuniones](Actas-de-reuniones) | [Planes de Gestión](Planes-de-Gestion)<br><br>[Autoevaluación y experiencia](Autoevaluacion-y-experiencia) | [Equipo Y Roles](Equipo-Y-Roles) |
+| [Actas de reuniones](Actas-de-reuniones) | [Planes de Gestión](Planes-de-Gestión)<br><br>[Autoevaluación y experiencia](Autoevaluacion-y-experiencia) | [Equipo Y Roles](Equipo-Y-Roles) |
 | *Acuerdos, issues y trazabilidad* | *Normativas de calidad y lecciones aprendidas* | *Reparto de responsabilidades* |
