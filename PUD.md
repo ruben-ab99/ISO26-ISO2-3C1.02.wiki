@@ -1,11 +1,5 @@
 # 📋 Planificación del Proyecto según el Proceso Unificado de Desarrollo (PUD)
 
-**Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica del SESCAM**
-
-**Asignatura:** Ingeniería del Software II  
-**Curso:** 2026/27  
-**Fecha:** 25 de octubre de 2026
-
 ---
 
 # Introducción y supuestos de partida
