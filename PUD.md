@@ -1,7 +1,5 @@
 # 📋 Planificación del Proyecto según el Proceso Unificado de Desarrollo (PUD)
 
----
-
 # Introducción y supuestos de partida
 
 Este documento recoge la planificación del proyecto conforme al PUD: fases, iteraciones, calendario de releases y estimación de esfuerzo y costes.
