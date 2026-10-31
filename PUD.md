@@ -1,246 +1,200 @@
-# 📋 Planificación del Proyecto según el Proceso Unificado de Desarrollo (PUD)
+## 1. Restricciones impuestas
+ 
+- **Composición del equipo:** 6 personas (Rubén Alamino, Álvaro Meléndez, Álvaro Martínez, Javier Casasola, Raúl Martínez y Silviu-Daniel Zamfir), todas con perfil junior y sin especialidad fija. Cada una dedica 10 h/semana, es decir, **60 h/semana de equipo**.
+- **Costes por hora:** 20 €/hora para todos los miembros.
+- **Estructura del presupuesto:**
+  - La iteración inicial (It0) tiene un coste fijo de **1.000 €** (50 h).
+  - La última iteración (ItN, integración y despliegue) tiene un coste fijo de **2.000 €** (100 h).
+- **Fechas:** inicio el 5/10/2026, entrega del documento de teoría el 13/11/2026 y entrega final del proyecto (incluye pruebas y mantenimiento) el **15/12/2026**.
+- **Tecnología:** Java, Maven multimódulo, arquitectura cliente-servidor, Git Flow y Semantic Versioning.
+- **Funcionalidades requeridas**, agrupadas por actor:
 
-# Introducción y supuestos de partida
-
-Este documento recoge la planificación del proyecto conforme al PUD: fases, iteraciones, calendario de releases y estimación de esfuerzo y costes.
-
-El equipo es híbrido (paradigma AI4SE): cinco ingenieros humanos (IH1–IH5) que analizan el negocio, diseñan las interfaces, deciden y auditan, y agentes de IA que implementan los contratos y generan el código. El ingeniero diseña las interfaces y la IA implementa los contratos. Las tres características del PUD (dirigido por casos de uso, iterativo e incremental, centrado en la arquitectura) guían todas las decisiones posteriores.
-
+| Actor | Casos de uso |
+| :--- | :--- |
+| Paciente | CU-01 Gestionar citas propias · CU-02 Recibir notificaciones · CU-03 Consultar historial · CU-04 Comunicar incidencias y encuestas · CU-05 Consultar pruebas de seguimiento |
+| Médico | CU-06 Solicitar prueba · CU-07 Prescribir seguimiento · CU-08 Gestionar solicitudes y agendas · CU-09 Informes e imágenes · CU-10 Registrar realización · CU-11 Estadísticas de solicitudes |
+| Personal de admisión | CU-12 Gestionar pacientes · CU-13 Gestionar citas · CU-14 Agendas de médicos · CU-15 Listas de espera · CU-16 Informes operativos |
+| Administrador | CU-17 Configurar parámetros · CU-18 Roles y permisos · CU-19 Auditoría · CU-20 Integración con sistemas hospitalarios · CU-21 Estadísticas globales |
+| Transversales | CU-22 Autenticarse (SSO) · CU-23 Visualizar imágenes DICOM · CU-24 Consultar catálogo de pruebas |
+ 
 ---
-# Fases e iteraciones
-
-## Visión global
-
-Se planifican 13 iteraciones (I0–I12): 1 de Inicio, 2 de Elaboración, 9 de Construcción y 1 de Transición.
-
-| Iteración | Fase | Fechas | CU | Objetivo |
-|---|---|---|---|---|
-| I0 | Inicio | 26–30 oct | — | Delimitar alcance, identificar RF y CU, planificar, crear repositorio, wiki y Kanban, redactar `CONTEXT.md` y `DECISIONS.md` iniciales. |
-| I1 | Elaboración | 2–6 nov | CU01 | Línea base arquitectónica: POM padre, módulos Cliente y Servidor, capas MVC, contratos transversales de seguridad; CU01 como esqueleto ejecutable de extremo a extremo. |
-| I2 | Elaboración | 9–13 nov | CU02 | Modelo de dominio, interfaces de CU03–CU11, estrategia de pruebas de contrato y cierre de la línea base; entrega del documento teórico. |
-| I3–I5 | Construcción (ola A) | 16–19 nov | CU03, CU04, CU05 | Núcleo asistencial: paciente, prescripción y citación. |
-| I6–I8 | Construcción (ola B) | 20–25 nov | CU06, CU07, CU08 | Ciclo de ejecución: listas de espera, realización de la prueba, informes e imágenes. |
-| I9–I11 | Construcción (ola C) | 26 nov – 1 dic | CU09, CU10, CU11 | Seguimiento al paciente, indicadores e integración con sistemas externos. |
-| I12 | Transición | 2–15 dic | Todos | Integración, pruebas de sistema, auditoría, despliegue y manual de usuario. |
-
-## Justificación por fase
-
-### Inicio (1 iteración)
-
-El alcance ya viene acotado por el enunciado, así que una sola iteración basta para identificar requisitos, casos de uso y plan. Más iteraciones repetirían análisis sin reducir riesgo.
-
-Su coste (1.000 €, 50 h) lo fija el enunciado y se reparte así:
-
-- Requisitos y casos de uso: 14 h.
-- Arquitectura preliminar: 8 h.
-- Planificación y estimación: 10 h.
-- Repositorio, wiki, Kanban y gestión de configuración: 8 h.
-- Prompts y reglas iniciales para agentes (`CONTEXT.md`, `DECISIONS.md`): 6 h.
-- Análisis de riesgos: 4 h.
-
-### Elaboración (2 iteraciones)
-
-El objetivo del PUD en esta fase es estabilizar la arquitectura y mitigar los riesgos principales. Se usan dos iteraciones porque cumplen funciones distintas. I1 valida la arquitectura con un esqueleto ejecutable que atraviesa Cliente, Servidor y seguridad. I2 consolida el dominio y fija los contratos de todos los módulos restantes. Fusionarlas mezclaría validación técnica con diseño de contratos; añadir una tercera retrasaría la construcción sin aportar información nueva. I2 termina el 13 nov, de modo que la línea base arquitectónica y el documento teórico se cierran a la vez.
-
-Esta es la fase donde la IA aumenta el esfuerzo humano. Un agente solo es fiable si recibe interfaces precisas, reglas de capa, convenciones, criterios de aceptación y casos de prueba de contrato; si no, toma decisiones arquitectónicas por omisión y alucina dependencias. Elaborar ese material (`CONTEXT.md`, `PLAN.md`, reglas del agente, contratos de los 11 componentes) cuesta más horas humanas que en un proyecto sin IA: **110 h frente a 70 h (+57 %)**.
-
-**Desglose de I1 (60 h):**
-
-- Arquitectura y POM: 12 h.
-- Contratos transversales: 10 h.
-- Especificación y pruebas de CU01: 10 h.
-- Reglas y contexto de agentes: 10 h.
-- Auditoría del esqueleto: 10 h.
-- ADR y `DECISIONS.md`: 8 h.
-
-**Desglose de I2 (50 h):**
-
-- Modelo de dominio: 10 h.
-- Interfaces de CU03–CU11: 16 h.
-- CU02 (especificación y auditoría): 8 h.
-- Plan de pruebas y calidad: 6 h.
-- Redacción del documento teórico: 10 h.
-
-### Construcción (9 iteraciones)
-
-Hay una iteración por caso de uso (S4). Como los componentes solo se comunican mediante interfaces ya definidas en Elaboración, pueden desarrollarse de forma independiente, así que las iteraciones se agrupan en tres olas de tres iteraciones en paralelo.
-
-Se limita el trabajo en curso a 3 iteraciones simultáneas porque cada una necesita un responsable y un revisor humano distintos, y cinco personas no pueden auditar con rigor más de tres flujos a la vez.
-
-Cada ola dura 4 días laborables:
-
-1. 1 día para especificar y lanzar los agentes.
-2. Entre 4 y 12 horas-agente por componente (ya con el factor 1,25).
-3. 2 días para auditar y corregir.
-4. 1 día para aceptación y release.
-
-CU05 es la ruta crítica de la ola A, pues depende de CU03 y CU04; se mitiga desarrollándolo contra mocks de sus interfaces y integrándolo al final de la ola.
-
-La IA reduce radicalmente el coste de esta fase: la implementación (código, pruebas unitarias, documentación técnica) pasa a ser trabajo de agente, y el esfuerzo humano se limita a especificar, diseñar casos de prueba y auditar. El apartado 5 cuantifica la reducción.
-
-### Transición (1 iteración)
-
-Se mantiene una única iteración de cierre (2.000 €, 100 h, fijadas por el enunciado) con duración de 2 semanas porque sus tareas están encadenadas: sin integrar no se pueden hacer pruebas de sistema y sin ellas no se puede auditar ni desplegar.
-
-El reparto es el siguiente:
-
-- Integración de componentes y release candidate: 25 h.
-- Pruebas de integración y de sistema (casos diseñados por humanos, ejecutados por agentes): 30 h.
-- Auditoría del código generado y de seguridad: 20 h.
-- Empaquetado y despliegue: 10 h.
-- Manual de usuario: 10 h.
-- Cierre (wiki, autoevaluación, lecciones aprendidas): 5 h.
-
-Aquí la IA también aumenta el esfuerzo humano. El código generado se produce deprisa pero sin responsabilidad: puede duplicar lógica, introducir dependencias no pedidas o vulnerabilidades en el tratamiento de datos clínicos, y la responsabilidad final recae en los humanos.
-
-Estimamos que sin IA esta iteración requeriría unas 70 h; con IA son 100 h (+43 %), debido a la auditoría y la regresión adicionales.
-
+ 
+## 2. Explicación de la planificación realizada
+ 
+Para desglosar las iteraciones del proyecto se han tenido en cuenta estos factores:
+ 
+- **Profesionales que componen el equipo:** el equipo son 6 personas con el mismo perfil y el mismo coste, así que todas pueden hacer cualquier disciplina (requisitos, análisis, diseño, implementación y pruebas). La única regla es que **quien implementa un módulo no lo prueba**. Además, parte de la implementación y de la ejecución de pruebas se delega en agentes de IA (Copilot, Claude y Gemini), mientras que los humanos deciden, diseñan las interfaces y auditan.
+- **Importancia de los casos de uso:** el proyecto tiene **24 casos de uso**, uno por requisito funcional (1 RF : 1 CDU). La prioridad se expresa con números del 1 al 7, siendo 1 la más prioritaria. Se ha decidido con estos criterios, por este orden:
+  1. Dependencias: un caso incluido se hace antes que el que lo incluye (CU-22 en todos; CU-24 antes que CU-06; CU-02 antes que CU-13; CU-13 antes que CU-07).
+  2. Riesgo: los casos de riesgo alto (SSO, roles, integración, DICOM, informes con RIS/PACS) se atacan primero, durante la Elaboración.
+  3. Valor para el cliente: primero el flujo clínico (citar, solicitar, prescribir) y después las estadísticas.
+  4. Cohesión: los casos que comparten dominio se agrupan en el mismo módulo Maven.
+Las horas de cada caso de uso se han estimado según su complejidad (S = simple, M = media, L = alta) y ya incluyen la ayuda de la IA:
+ 
+| Complejidad | R | A | D | I | P | Total |
+|---|---|---|---|---|---|---|
+| S | 0,4 | 0,8 | 0,8 | 1,35 | 0,6 | 3,95 |
+| M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| L | 1,2 | 2,0 | 2,4 | 3,6 | 1,8 | 11,0 |
+ 
+| Orden | CDU | Prioridad | Compl. | R | A | D | I | P | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | CU-22 | 1 | L | 1,2 | 2,0 | 2,4 | 3,6 | 1,8 | 11,0 |
+| 2 | CU-18 | 1 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 3 | CU-20 | 1 | L | 1,2 | 2,0 | 2,4 | 3,6 | 1,8 | 11,0 |
+| 4 | CU-09 | 2 | L | 1,2 | 2,0 | 2,4 | 3,6 | 1,8 | 11,0 |
+| 5 | CU-23 | 2 | L | 1,2 | 2,0 | 2,4 | 3,6 | 1,8 | 11,0 |
+| 6 | CU-10 | 2 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 7 | CU-24 | 3 | S | 0,4 | 0,8 | 0,8 | 1,35 | 0,6 | 3,95 |
+| 8 | CU-17 | 3 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 9 | CU-12 | 3 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 10 | CU-02 | 4 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 11 | CU-14 | 4 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 12 | CU-13 | 4 | L | 1,2 | 2,0 | 2,4 | 3,6 | 1,8 | 11,0 |
+| 13 | CU-15 | 4 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 14 | CU-06 | 5 | L | 1,2 | 2,0 | 2,4 | 3,6 | 1,8 | 11,0 |
+| 15 | CU-07 | 5 | L | 1,2 | 2,0 | 2,4 | 3,6 | 1,8 | 11,0 |
+| 16 | CU-08 | 5 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 17 | CU-05 | 5 | S | 0,4 | 0,8 | 0,8 | 1,35 | 0,6 | 3,95 |
+| 18 | CU-01 | 6 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 19 | CU-03 | 6 | S | 0,4 | 0,8 | 0,8 | 1,35 | 0,6 | 3,95 |
+| 20 | CU-04 | 6 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 21 | CU-19 | 7 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 22 | CU-11 | 7 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 23 | CU-16 | 7 | M | 0,8 | 1,2 | 1,6 | 2,25 | 1,2 | 7,05 |
+| 24 | CU-21 | 7 | S | 0,4 | 0,8 | 0,8 | 1,35 | 0,6 | 3,95 |
+| | **Total** | | | **20,4** | **32,8** | **40,8** | **59,85** | **30,6** | **184,45** |
+ 
+Cada caso de uso se hace en cinco fases (R, A, D, I y P) y la suma de las cinco da el tiempo del caso. Las iteraciones **no se solapan**, y como no todos los casos de uso justifican una iteración propia, **cada iteración agrupa los casos de uso de una misma prioridad que forman un módulo Maven** (en Elaboración, los de prioridad 1 y 2; en Construcción, los de prioridad 3 a 7). Esto da **7 iteraciones de casos de uso (It1–It7)**, más la iteración inicial (It0) y la final (ItN).
+ 
+### Detalle de las iteraciones
+ 
+Las horas son de equipo humano y la reserva (15 %) cubre el sesgo de optimismo de la IA y las reuniones de seguimiento.
+ 
+| Iter. | Casos de uso | R | A | D | I | P | Base | Reserva | **Horas** | **Coste** | Responsable | Revisor/tester |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| It1 | CU-22, CU-18, CU-20 | 3,2 | 5,2 | 6,4 | 9,45 | 4,8 | 29,05 | 3,95 | **33** | **660 €** | Raúl | Silviu |
+| It2 | CU-09, CU-23, CU-10 | 3,2 | 5,2 | 6,4 | 9,45 | 4,8 | 29,05 | 3,95 | **33** | **660 €** | Álvaro Meléndez | Raúl |
+| It3 | CU-24, CU-17, CU-12 | 2,0 | 3,2 | 4,0 | 5,85 | 3,0 | 18,05 | 2,95 | **21** | **420 €** | Rubén | Javier |
+| It4 | CU-02, CU-14, CU-13, CU-15 | 3,6 | 5,6 | 7,2 | 10,35 | 5,4 | 32,15 | 4,85 | **37** | **740 €** | Javier | Álvaro Martínez |
+| It5 | CU-06, CU-07, CU-08, CU-05 | 3,6 | 6,0 | 7,2 | 10,8 | 5,4 | 33,0 | 5,0 | **38** | **760 €** | Silviu | Rubén |
+| It6 | CU-01, CU-03, CU-04 | 2,0 | 3,2 | 4,0 | 5,85 | 3,0 | 18,05 | 2,95 | **21** | **420 €** | Álvaro Martínez | Álvaro Meléndez |
+| It7 | CU-19, CU-11, CU-16, CU-21 | 2,8 | 4,4 | 5,6 | 8,1 | 4,2 | 25,1 | 3,9 | **29** | **580 €** | Raúl | Javier |
+| | **Total It1–It7** | 20,4 | 32,8 | 40,8 | 59,85 | 30,6 | 184,45 | 27,55 | **212** | **4.240 €** | | |
+ 
+Dentro de cada iteración, las seis personas se reparten el trabajo en parejas. Un par diseña los casos de prueba mientras otro diseña y revisa la implementación de los agentes. El responsable lidera y el revisor audita el código y ejecuta las pruebas, siempre una persona distinta del autor.
+ 
 ---
+ 
+## 3. Suposiciones tomadas
+ 
+**1. Se planifica de lunes a viernes**
+- **Justificación:** el calendario nominal usa solo días laborables para que las fechas sean comparables. Los festivos (12/10 y 8/12) no reducen la capacidad de su semana, porque se recupera en fin de semana.
+- **Impacto en el resultado final:** el cómputo de fechas es simple y reproducible. Los fines de semana quedan como holgura, salvo las reuniones de seguimiento de los domingos a las 13:00.
 
-# Plan de releases 🚀
+**2. Dedicación de 10 h/semana por persona (12 h por día de equipo)**
 
-Las versiones siguen Semantic Versioning. Se usan versiones 0.y.0 hasta que los contratos entre Cliente y Servidor estén estabilizados y auditados; cada incremento de versión menor indica un nuevo conjunto de componentes funcionales. La versión 1.0.0 declara el contrato estable.
+- **Justificación:** es la dedicación realista de un grupo de estudiantes junior, que equivale a 2 h/día por persona y 6 personas.
+- **Impacto en el resultado final:** la capacidad es de 60 h/semana. Si la dedicación real es menor, las fechas se desplazan y se usa la ventana final como holgura.
 
-Siguiendo Git Flow, al final de cada ola se crea una rama `release/x.y.z` desde `develop`, que se integra en `main` mediante pull request revisado por un humano distinto del autor y se etiqueta; nunca se hacen commits directos en `main`.
+**3. Se puede empezar una iteración el mismo día que se termina otra**
 
-| Release | Fecha | Contenido | Valor de negocio para el SESCAM |
+- **Justificación:** los límites entre iteraciones se calculan acumulando horas, así que una iteración puede acabar a mitad de un día y la siguiente empieza a continuación.
+- **Impacto en el resultado final:** no hay tiempos muertos entre iteraciones y el flujo de trabajo es continuo.
+
+**4. Los casos de uso se agrupan por módulo (n CDU : 1 iteración)**
+
+- **Justificación:** con 10 h/semana por persona, 24 iteraciones de 4 a 11 horas no son operativas. Agrupar casos cohesionados da módulos Maven versionados con máxima cohesión y mínimo acoplamiento.
+- **Impacto en el resultado final:** menos sobrecarga de gestión y releases con sentido funcional. La trazabilidad por caso de uso se conserva en la tabla de horas.
+
+**5. Las iteraciones no se solapan**
+
+- **Justificación:** terminar cada módulo antes de empezar el siguiente evita conflictos de dependencias (por ejemplo, CU-13 incluye CU-02) y facilita auditar el código generado por los agentes.
+- **Impacto en el resultado final:** la duración total puede ser algo mayor, pero el desarrollo es más controlado y con menos errores de integración.
+
+**6. Equipo polivalente y separación entre quien implementa y quien prueba**
+
+- **Justificación:** no hay especialistas, pero es buena práctica que el autor de un módulo no lo pruebe.
+- **Impacto en el resultado final:** mejora la calidad de las pruebas. Cada iteración necesita un responsable y un revisor distintos.
+
+**7. Efecto de la IA en el esfuerzo**
+
+- **Justificación:** los humanos siguen decidiendo en requisitos, análisis y diseño (−20 % de esfuerzo), y los agentes implementan y ejecutan pruebas (−55 % en implementación, revisión humana incluida, y −40 % en pruebas).
+- **Impacto en el resultado final:** el desarrollo baja de 301,5 h a 184,45 h. Son hipótesis y se recalibrarán con las horas reales.
+
+**8. Reserva de contingencia del 15 %**
+
+- **Justificación:** las estimaciones de la IA suelen ser optimistas y las reuniones consumen horas.
+- **Impacto en el resultado final:** se añaden 27,55 h al desarrollo (551 €), con lo que se reduce el riesgo de retraso.
+
+**9. Iteración 0 e iteración N con coste fijo, y licencias de IA a 0 €**
+
+- **Justificación:** el enunciado fija 1.000 € y 2.000 €. Copilot y Gemini se usan con licencia de estudiante y Claude con plan gratuito.
+- **Impacto en el resultado final:** el presupuesto solo incluye mano de obra. Si se contrata alguna suscripción, hay que sumar su coste.
+---
+ 
+## 4. Agenda
+ 
+**Fase de Inicio (5 – 11 de octubre):** se definen los objetivos, el alcance, los requisitos y casos de uso, la estructura Maven, el repositorio y el plan de proyecto. Hito: objetivo de ciclo de vida y plan de proyecto.
+ 
+**Fase de Elaboración (12 – 19 de octubre):** se diseña la arquitectura base y se tratan los riesgos más altos (seguridad, integración, DICOM e informes). Hito: **línea base de la arquitectura (v0.2.0, 19/10)**.
+ 
+**Fase de Construcción (19 de octubre – 4 de noviembre):** se implementa el resto de la funcionalidad por módulos sobre la línea base. Hito: **capacidad operacional inicial (v0.7.0, 4/11)**.
+ 
+**Fase de Transición (4 – 16 de noviembre):** integración de todos los módulos, pruebas de sistema, despliegue, manual de usuario y cierre. Hito: **entrega del producto (v1.0.0, 16/11)**. El documento de teoría se entrega el 13/11.
+ 
+**Días libres entre la transición y la entrega (17 de noviembre – 15 de diciembre):** quedan unas cuatro semanas (252 h de capacidad). Se usan para las prácticas de pruebas y mantenimiento, que se entregan junto con esta parte, y como holgura por si el proyecto tarda más de lo previsto.
+ 
+**Entrega final (15 de diciembre):** entrega del proyecto completo.
+
+ 
+### Calendario de liberaciones (Semantic Versioning)
+ 
+| Release | Fecha | Iteración | Contenido |
 |---|---|---|---|
-| Hito teórico | 13 nov | Documento de planificación, gestión de configuración y calidad. | Compromiso explícito de alcance, plazo y coste antes de construir. |
-| v0.1.0 | 13 nov | Línea base arquitectónica; CU01 y CU02. | El servicio puede validar el modelo de seguridad y configurar su catálogo de pruebas. La arquitectura queda congelada y auditada. |
-| v0.2.0 | 19 nov | CU03, CU04, CU05. | Primer flujo de extremo a extremo (paciente, prescripción, cita). Sustituye la gestión manual de citas, que es el proceso con mayor impacto asistencial. |
-| v0.3.0 | 25 nov | CU06, CU07, CU08. | Se cierra el ciclo solicitud, realización e informe; la lista de espera se gestiona por prioridad (urgente, preferente, ordinario). |
-| v0.4.0 | 1 dic | CU09, CU10, CU11. | Funcionalidad completa: recordatorios para reducir ausencias, indicadores de gestión e interfaces preparadas para SSO, HCE y RIS/PACS. |
-| v1.0.0-rc.1 | 10 dic | Sistema integrado, probado y auditado. | Candidato a aceptación: el servicio puede evaluarlo antes de la entrega final. |
-| v1.0.0 | 15 dic | Entrega final: despliegue, manual y wiki. | Producto desplegable con contratos estables y documentación completa. |
-
-Planificar cuatro releases funcionales antes de la entrega final permite dos cosas: el SESCAM puede validar valor de forma incremental y cada release limita el impacto de una desviación. La fecha del 13 nov coincide a propósito con el cierre de la línea base: el documento teórico describe una arquitectura que ya existe y está versionada.
-
+| v0.0.1 | 11/10 | It0 | Estructura Maven y documentación |
+| v0.1.0 | 14/10 | It1 | Seguridad, roles e integración (contratos) |
+| v0.2.0 | 19/10 | It2 | **Línea base de la arquitectura**: informes e imágenes DICOM |
+| v0.3.0 | 21/10 | It3 | Catálogo, parámetros y pacientes |
+| v0.4.0 | 26/10 | It4 | Citación, agendas y notificaciones |
+| v0.5.0 | 29/10 | It5 | Solicitud y seguimiento de pruebas |
+| v0.6.0 | 2/11 | It6 | Portal del paciente |
+| v0.7.0 | 4/11 | It7 | **Capacidad operacional inicial**: analítica y auditoría |
+| v1.0.0-rc.1 | 10/11 | ItN | Sistema integrado y probado |
+| v1.0.0 | 16/11 | ItN | Entrega del producto |
+ 
 ---
+ 
+## 5. Fases de desarrollo
+ 
+**Fase de Inicio:**
+- **Iteración:** It0
+- **Coste:** 1.000 €
+- **Duración:** 50 h (5 días laborables)
+- **Descripción:** se establece la visión general del proyecto, los objetivos, los requisitos y casos de uso y el plan, y se prepara el entorno (repositorio, Maven, wiki y tablero). Una sola iteración basta porque el alcance ya viene acotado por el enunciado.
 
-# Estimación de esfuerzo y costes 💰
+**Fase de Elaboración:**
+- **Iteraciones:** It1 – It2
+- **Coste:** 1.320 €
+- **Duración:** 66 h (5,5 días laborables)
+- **Descripción:** se estabiliza la arquitectura y se tratan los riesgos más altos. It1 cubre seguridad e integración (CU-22, CU-18, CU-20), que condicionan al resto. It2 cubre informes e imágenes DICOM (CU-09, CU-23, CU-10), de riesgo alto por depender de sistemas externos, que se simulan con stubs. Se separan en dos porque una valida la base transversal y la otra el riesgo de integración externa.
 
-## Modelo de coste
+**Fase de Construcción:**
+- **Iteraciones:** It3 – It7
+- **Coste:** 2.920 €
+- **Duración:** 146 h (12,2 días laborables)
+- **Descripción:** se añade funcionalidad sobre la línea base agrupando los casos de uso por módulo: administración y catálogo, citación, prescripciones, portal del paciente y analítica. El orden respeta las dependencias y da prioridad al flujo clínico sobre las estadísticas.
 
-El coste laboral se calcula exclusivamente con horas de ingenieros humanos a 20 €/h (S3). Las horas-agente se contabilizan aparte como consumo de tokens, porque el agente no cobra por hora sino por uso.
-
-Se separan así dos magnitudes: las horas humanas de diseño y auditoría (que la IA incrementa en Elaboración y Transición) y las horas de implementación (que la IA reduce de forma drástica en Construcción).
-
-## Esfuerzo humano y coste por iteración (con IA)
-
-| Iteración | Fase | Horas humanas | Coste (20 €/h) |
-|---|---|---:|---:|
-| I0 | Inicio | 50 | 1.000 € |
-| I1 | Elaboración | 60 | 1.200 € |
-| I2 | Elaboración | 50 | 1.000 € |
-| I3–I11 | Construcción (9 CU) | 125 | 2.500 € |
-| I12 | Transición | 100 | 2.000 € |
-| **Total** | | **385** | **7.700 €** |
-
-La carga encaja con la capacidad (S2): 385 h entre 55 h/semana son 7,0 semanas, dentro de las 7,4 disponibles. Esto deja un margen de solo 0,4 semanas, por lo que la reserva del apartado 5.6 es necesaria.
-
-## Fase de Construcción: humano, agente y alternativa sin IA
-
-Las horas humanas de cada caso de uso se reparten aproximadamente en un 25 % de especificación y prompts, un 20 % de diseño de casos de prueba y un 55 % de auditoría y aceptación.
-
-Las horas sin IA corresponden a un ingeniero junior que diseña, implementa, prueba y documenta el componente en Cliente y Servidor. Los valores son ponderados por complejidad: CU05 es el más complejo por afectar a agendas, prioridades y paciente, y CU08 incluye el visor de imágenes.
-
-| CU | Horas humanas con IA | Horas-agente | Horas humanas sin IA | Ahorro humano |
-|---|---:|---:|---:|---|
-| CU03 Pacientes | 10 | 4 | 28 | 18 h (64 %) |
-| CU04 Prescripción | 14 | 6 | 40 | 26 h (65 %) |
-| CU05 Citas y agendas | 22 | 12 | 70 | 48 h (69 %) |
-| CU06 Listas de espera | 12 | 5 | 36 | 24 h (67 %) |
-| CU07 Realización e incidencias | 12 | 5 | 34 | 22 h (65 %) |
-| CU08 Informes, imágenes e historial | 16 | 8 | 48 | 32 h (67 %) |
-| CU09 Notificaciones y seguimiento | 14 | 6 | 40 | 26 h (65 %) |
-| CU10 Estadísticas e informes | 12 | 5 | 36 | 24 h (67 %) |
-| CU11 Integración | 13 | 6 | 38 | 25 h (66 %) |
-| **Total** | **125** | **57** | **370** | **245 h (66 %)** |
-
-La reducción es de dos tercios porque la parte más intensiva en horas (codificar, escribir pruebas unitarias y documentar) pasa al agente. Sin embargo, el ahorro no es del 100 %: las 125 horas restantes son precisamente las que no se pueden delegar, es decir, entender el caso de uso, decidir qué se prueba y verificar que lo generado cumple el contrato.
-
-## Comparación por fase
-
-| Fase | Horas sin IA | Horas con IA | Variación | Peso con IA |
-|---|---:|---:|---:|---:|
-| Inicio | 50 | 50 | 0 % | 13 % |
-| Elaboración | 70 | 110 | +57 % | 29 % |
-| Construcción | 370 | 125 | −66 % | 32 % |
-| Transición | 70 | 100 | +43 % | 26 % |
-| **Total** | **560** | **385** | **−31 %** | **100 %** |
-
-Sin IA, la Construcción absorbería el 66 % del esfuerzo; con IA baja al 32 % y el esfuerzo se desplaza hacia Elaboración (diseño de contratos) y Transición (auditoría y pruebas), que pasan de representar el 25 % al 55 % del total.
-
-El efecto es el buscado por el enfoque AI4SE: el trabajo humano de más valor (decidir, diseñar y auditar) aumenta, mientras que el de menor valor diferencial (teclear código) se automatiza.
-
-También es el único escenario viable en plazo: sin IA, 560 h a 55 h/semana serían 10,2 semanas, frente a las 7,4 disponibles.
-
-## Presupuesto total
-
-| Concepto | Con IA | Sin IA |
-|---|---:|---:|
-| Coste laboral humano | 7.700 € | 11.200 € |
-| Licencias de modelos: GitHub Copilot con licencia campus (0 €) y 2 puestos premium × 2 meses × 20 € | 80 € | — |
-| Consumo de tokens: 57 horas-agente × ≈ 3 €/h | 170 € | — |
-| Entorno de pruebas (hosting, 2 meses) | 30 € | 30 € |
-| Reserva de riesgo (10 % del coste laboral) | 770 € | 1.120 € |
-| **Total** | **8.750 €** | **12.350 €** |
-
-La IA ahorra **3.600 € (−29 %) y 175 horas humanas**, y el coste de licencias y tokens (250 €, un 3 % del presupuesto) es marginal frente al ahorro laboral.
-
-Los precios de licencias y tokens son hipótesis que habrá que ajustar con los datos reales de consumo; la elección del modelo importa: uno más especializado en código requiere menos ciclos de revisión, lo que reduce simultáneamente tokens y horas de auditoría.
-
-**Fecha de finalización estimada:** 15 de diciembre de 2026, con v1.0.0 etiquetada ese día.
-
-## Sesgo de optimismo y reserva
-
-Las estimaciones propuestas por agentes son sistemáticamente optimistas, porque ignoran el tiempo de espera de la revisión humana, la depuración de integración y la deriva de contexto.
-
-Por eso (S6) las horas-agente de la tabla ya incluyen un factor 1,25 y se añade una reserva del 10 % sobre el coste laboral.
-
-Además, el margen temporal de solo 0,4 semanas se protege con una regla de recorte: si una ola se retrasa más de 1 día, se aplaza o simplifica el CU de menor valor de esa ola (CU10 o CU11, de menor impacto asistencial) antes que reducir la auditoría de la Transición.
-
----
-
-# Riesgos de planificación ⚠️
-
-| Riesgo | Efecto | Mitigación |
+**Fase de Transición:**
+- **Iteración:** ItN
+- **Coste:** 2.000 €
+- **Duración:** 100 h (8,3 días laborables)
+- **Descripción:** integración de módulos, pruebas de integración y de sistema, corrección de defectos, despliegue, manual de usuario y cierre. Sus tareas están encadenadas, por lo que forman una única iteración.
+### Resumen de coste y fecha final
+ 
+| | Con IA | Sin IA |
 |---|---|---|
-| Cuello de botella en la revisión humana | Los agentes quedan bloqueados esperando aprobación. | Plazo máximo de revisión de 24 h; revisor asignado por componente; reglas automáticas (análisis estático y pruebas de contrato) como primer filtro. |
-| Contratos ambiguos | El agente toma decisiones arquitectónicas por omisión. | Ningún agente se lanza sin interfaz, reglas y criterios de aceptación aprobados (S8). |
-| Dependencias entre iteraciones paralelas (CU05) | Retraso en cascada dentro de la ola. | Desarrollo contra mocks de interfaces e integración al final de la ola. |
-| Agotamiento de tokens o caída del modelo | Pérdida de ritmo en construcción. | Reserva de tokens, modelo alternativo y agente local como contingencia. |
-| Disponibilidad del equipo en periodo de exámenes | Menos de 55 h/semana. | Seguimiento semanal en Insights; regla de recorte de alcance (5.6). |
-| Desconocimiento de Git y Maven | Errores de integración. | Práctica previa en proyectos pequeños, como recomienda el enunciado; el responsable de configuración revisa cada pull request. |
-
----
-
-# Trazabilidad con GitHub y seguimiento 🔍
-
-Cada iteración se corresponde con un milestone de GitHub y cada caso de uso con un issue con plantilla rigurosa: objetivos y disciplinas RADIT, contratos e interfaces implicados, criterios de aceptación (definition of done) y estimación en horas con y sin agente.
-
-Las decisiones de cada reunión se registran en acta y se convierten en issues asignados a un responsable, con fecha coherente con esta planificación. El tablero Kanban refleja el estado y GitHub Insights permite comparar horas y fechas reales con las planificadas.
-
-Si hay desviaciones, se analizan con sinceridad en la wiki y se documentan las medidas correctoras. Todo el material (esta planificación, actas, casos de uso, ficheros de Visual Paradigm, imputación de horas, `DECISIONS.md`) se enlaza desde la wiki.
-
-**Reparto de responsabilidades humanas:**
-
-| Responsable | Función |
-|---|---|
-| IH1 | Coordinación y arquitectura. |
-| IH2 | Gestión de configuración (Git Flow, Maven, releases). |
-| IH3 | Calidad y pruebas. |
-| IH4 | Módulo Servidor. |
-| IH5 | Módulo Cliente. |
-
-Cada componente tiene un responsable y un revisor distintos, y el reparto rota entre olas para que todos los miembros auditen y comprendan todo el sistema.
-
----
-
-# Conclusiones ✅
-
-La planificación propone **13 iteraciones y 7 releases**, con fecha de finalización el **15 de diciembre de 2026**, un esfuerzo de **385 horas humanas** y un presupuesto de **8.750 €**.
-
-La tesis central es que la IA no elimina el trabajo del ingeniero sino que lo reubica: reduce un 66 % el esfuerzo de Construcción, pero incrementa un 57 % el de Elaboración, donde se diseñan los contratos que guían al agente, y un 43 % el de Transición, donde se audita lo generado.
-
-El resultado es un proyecto un **31 % más corto en horas y un 29 % más barato** que el equivalente sin IA, y viable en el plazo disponible, con un control humano explícito en cada decisión.
+| Horas | 362 | 451,5 |
+| Coste | **7.240 €** (6.689 € sin reserva) | 9.030 € |
+| Fin del desarrollo | **16/11/2026** | 26/11/2026 |
+| Margen hasta el 15/12 | ≈ 4 semanas | ≈ 2,5 semanas |
