@@ -59,15 +59,66 @@ El diseño de interfaces del sistema debe contemplar los siguientes contratos y 
 
 ---
 
-## 🎯 Requisitos No Funcionales (Características de Calidad - ISO 25010)
+## 🎯 6. Casos de Uso de Calidad (Requisitos No Funcionales - ISO 25010)
 
-Para garantizar que el sistema de radiodiagnóstico del SESCAM cumple con los estándares críticos del entorno hospitalario y calidad, se definen los siguientes requisitos no funcionales transversales a todos los casos de uso:
+Siguiendo el enfoque *quality by design* y el modelo de calidad ISO 25010, los requisitos no funcionales se expresan como **casos de uso de calidad**. Así se mantiene la relación 1 requisito : 1 caso de uso y la trazabilidad con las iteraciones del PUD. Cada uno indica la característica de calidad, su peso en el modelo de calidad del producto, un criterio medible y cómo se verifica.
 
-*   **Seguridad (Confidencialidad e Integridad):** El sistema debe garantizar la protección contra accesos no autorizados, el no repudio y la autenticidad de la información. Al tratar con historiales clínicos, es vital que los datos de los pacientes no se puedan alterar ni exponer sin autorización alguna.
-*   **Fiabilidad (Disponibilidad y Tolerancia a fallos):** El software tiene que asegurar su madurez y capacidad de recuperación. Un hospital funcionara 24/7; si el servidor sufre un problema, el sistema debe recuperarse de la forma mas rápida y optima posible para no interrumpir las urgencias médicas.
-*   **Eficacia de Desempeño (Comportamiento temporal y Capacidad):** Se debe optimizar la utilización de recursos. Cargar, transferir y visualizar imágenes médicas pesadas (radiografías, resonancias) tiene que ser rápido y no deberá saturar la red ni la memoria de los equipos informáticos.
-*   **Compatibilidad (Interoperabilidad):** El sistema tiene que cumplir con los criterios de coexistencia e interoperabilidad. El módulo del servidor debe comunicarse a la perfección con los sistemas externos actuales del hospital (como el Historial Clínico Electrónico o el login unificado SSO).
-*   **Mantenibilidad (Modularidad y Modificabilidad):** La arquitectura debe ser modular, reusable y fácil de probar. Esto es clave para el paradigma AI4SE: al tenerlo separado en módulos independientes con Maven, los agentes de IA pueden refactorizar o implementar código sin romper las demás capas.
+| ID | Caso de Uso de Calidad | Característica ISO 25010 | Peso | Criterio medible | Verificación |
+| --------- | ---------------------------------------------- | ------------------------ | ---- | ---------------- | ------------ |
+| **CU-25** | Proteger el acceso a datos clínicos | Seguridad | 30 % | 0 accesos sin autenticación y rol; 100 % de accesos registrados; cifrado en tránsito y en reposo | Pruebas de seguridad y revisión de logs |
+| **CU-26** | Garantizar la continuidad del servicio | Fiabilidad | 25 % | Disponibilidad ≥ 99,9 % mensual; recuperación < 15 min; | Monitorización y prueba de recuperación |
+| **CU-27** | Interoperar con sistemas hospitalarios | Compatibilidad | 20 % | Conformidad con DICOM, HL7 y FHIR; intercambio con HCE, RIS/PACS y SSO sin pérdida de datos | Pruebas de integración con simuladores |
+| **CU-28** | Usar el sistema desde distintas plataformas | Portabilidad | 10 % | Misma funcionalidad en web, escritorio (Windows/Linux/Mac) y móvil (Android/iOS) sobre un único contrato de servidor | Pruebas por plataforma |
+| **CU-29** | Evolucionar el sistema sin romper módulos | Mantenibilidad | 15 % | 0 dependencias entre módulos salvo vía `contratos`; cobertura de pruebas ≥ 70 % en dominio | Análisis estático y cobertura en el build |
+
+### 📄 Especificación resumida
+
+**CU-25 Proteger y auditar el acceso a datos clínicos**
+- *Subcaracterísticas:* confidencialidad, integridad, responsabilidad, autenticidad.
+- *Actores:* todos los usuarios; Administrador del Sistema.
+- *Precondición:* usuario autenticado mediante SSO (CU-22).
+- *Flujo:* el sistema comprueba el rol (CU-18), permite o deniega el acceso, y registra usuario, acción, dato y fecha (CU-19).
+- *Criterio de aceptación:* ningún acceso a datos clínicos queda sin comprobación de rol ni sin registro.
+
+**CU-26 Garantizar la continuidad del servicio**
+- *Subcaracterísticas:* madurez, disponibilidad, tolerancia a fallos, capacidad de recuperación.
+- *Actores:* Administrador del Sistema.
+- *Flujo:* ante un fallo del servidor, el sistema se recupera sin interrumpir las operaciones urgentes y sin pérdida de datos clínicos.
+- *Criterio de aceptación:* se cumplen los umbrales de disponibilidad y recuperación en la prueba de fallo.
+
+**CU-27 Interoperar con sistemas hospitalarios**
+- *Subcaracterísticas:* coexistencia, interoperabilidad.
+- *Actores secundarios:* SSO, HCE, sistema de admisión, RIS/PACS.
+- *Flujo:* el servidor intercambia datos e imágenes con los sistemas externos mediante DICOM, HL7 y FHIR a través de interfaces definidas.
+- *Criterio de aceptación:* los intercambios con simuladores de cada sistema se completan sin pérdida ni alteración de datos.
+
+**CU-28 Usar el sistema desde distintas plataformas**
+- *Subcaracterísticas:* adaptabilidad, capacidad para ser instalado, capacidad para ser reemplazado.
+- *Actores:* todos los usuarios.
+- *Flujo:* el usuario accede desde web, escritorio o móvil y dispone de la misma funcionalidad.
+- *Criterio de aceptación:* los CU de cada actor se ejecutan en todas las plataformas definidas.
+
+**CU-29 Evolucionar el sistema sin romper módulos**
+- *Subcaracterísticas:* modularidad, reusabilidad, capacidad para ser analizado, modificado y probado.
+- *Actores:* equipo de desarrollo (humanos y agentes de IA).
+- *Flujo:* un módulo se modifica o regenera dependiendo solo de las interfaces del módulo `contratos`; el build comprueba las dependencias y ejecuta las pruebas.
+- *Criterio de aceptación:* el build falla si un módulo depende de la implementación de otro o la cobertura baja del umbral.
+
+### 🕸️ Relaciones con otros casos de uso
+
+- `CU-25` **<<include>>** `CU-18` y `CU-19` (control de acceso y auditoría).
+- `CU-25` **<<include>>** `CU-22` (autenticación previa).
+- `CU-27` **<<include>>** `CU-20` (integración con sistemas hospitalarios).
+- `CU-27` aplica a `CU-09` y `CU-23` (informes e imágenes DICOM).
+- `CU-26`, `CU-28` y `CU-29` son transversales a todos los casos de uso.
+
+### 🗓️ Asignación a iteraciones
+
+| Caso de uso de calidad | Iteración | Motivo |
+| ---------------------- | --------- | ------ |
+| CU-25, CU-29 | I1 (línea base arquitectónica) | Condicionan la arquitectura, los módulos y los contratos desde el inicio |
+| CU-27 | I11 (integración con sistemas externos) | Se implementa junto a CU-20 |
+| CU-26, CU-28 | Verificación al final de cada ola y en I12 | Se comprueban sobre el sistema integrado |
 
 ---
 
