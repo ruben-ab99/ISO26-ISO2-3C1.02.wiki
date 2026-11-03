@@ -4,5 +4,5 @@ En esta sección se documentan todas las reuniones de coordinación del equipo 3
 
 | 📅 Acta 1 | 📅 Acta 2 | 📅 Acta 3 |
 | :---: | :---: | :---: |
-| [Reunión de Arranque](Acta-1) | [Revisión y Planificación PUD](Acta-2) | *[01/11/26]* |
-| *Roles, Maven y Git Flow* | Revisión de Requisitos y Planificación PUD | *Pendiente* |
+| [Reunión de Arranque](Acta-1) | [Revisión y Planificación PUD](Acta-2) | [Tareas Finales](Acta-3) | *08/11/2026* |
+| *Roles, Maven y Git Flow* | Revisión de Requisitos y Planificación PUD | Revisión de Servidor y Tareas Pendientes | *Pendiente* |
