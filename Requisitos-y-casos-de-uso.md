@@ -57,6 +57,19 @@ El diseño de interfaces del sistema debe contemplar los siguientes contratos y 
 *   `CU-23` **\<\<extend>>** `CU-09` (La visualización avanzada DICOM extiende la consulta estándar de informes).
 *   Los casos `CU-09` y `CU-10` dependen de sistemas externos (Actores Secundarios: RIS/PACS / HCE).
 
+---
+
+## 🎯 Requisitos No Funcionales (Características de Calidad - ISO 25010)
+
+Para garantizar que el sistema de radiodiagnóstico del SESCAM cumple con los estándares críticos del entorno hospitalario y calidad, se definen los siguientes requisitos no funcionales transversales a todos los casos de uso:
+
+*   **Seguridad (Confidencialidad e Integridad):** El sistema debe garantizar la protección contra accesos no autorizados, el no repudio y la autenticidad de la información. Al tratar con historiales clínicos, es vital que los datos de los pacientes no se puedan alterar ni exponer sin autorización alguna.
+*   **Fiabilidad (Disponibilidad y Tolerancia a fallos):** El software tiene que asegurar su madurez y capacidad de recuperación. Un hospital funcionara 24/7; si el servidor sufre un problema, el sistema debe recuperarse de la forma mas rápida y optima posible para no interrumpir las urgencias médicas.
+*   **Eficacia de Desempeño (Comportamiento temporal y Capacidad):** Se debe optimizar la utilización de recursos. Cargar, transferir y visualizar imágenes médicas pesadas (radiografías, resonancias) tiene que ser rápido y no deberá saturar la red ni la memoria de los equipos informáticos.
+*   **Compatibilidad (Interoperabilidad):** El sistema tiene que cumplir con los criterios de coexistencia e interoperabilidad. El módulo del servidor debe comunicarse a la perfección con los sistemas externos actuales del hospital (como el Historial Clínico Electrónico o el login unificado SSO).
+*   **Mantenibilidad (Modularidad y Modificabilidad):** La arquitectura debe ser modular, reusable y fácil de probar. Esto es clave para el paradigma AI4SE: al tenerlo separado en módulos independientes con Maven, los agentes de IA pueden refactorizar o implementar código sin romper las demás capas.
+
+---
 
 # 📱 Arquitectura Funcional y Modelado UML - Módulo Cliente (SESCAM)
 
