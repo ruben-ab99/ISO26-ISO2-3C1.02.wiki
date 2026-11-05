@@ -144,7 +144,21 @@ Representa los actores humanos del sistema (Paciente, Médico, Admisión, Admini
 
 ---
 
-## 📦 3. Archivo del Modelo de Visual Paradigm (.vpp)
+## 📋 3. Diagrama de Requisitos del Servidor
+
+Se ha formalizado el catálogo de requisitos funcionales (RF) del servidor en notación SysML, definiendo los procesos de auditoría, estadísticas, autenticación (SSO) y la integración de backend (DICOM, HL7, FHIR).
+
+![Diagrama de Requisitos del Servidor](https://github.com/user-attachments/assets/cc9def1f-2639-468b-8375-5e997ad97df9)
+
+## ⚙️ 4. Diagrama de Casos de Uso del Servidor
+
+A continuación, se representa la vista de casos de uso correspondiente al backend, destacando la participación del Administrador del Sistema y las dependencias estructurales con los actores secundarios (SSO, HCE, RIS/PACS).
+
+![Diagrama de Casos de Uso del Servidor](https://github.com/user-attachments/assets/562b52e5-06f6-47fb-96fd-92a1ae5fdd89)
+
+---
+
+## 📦 5. Archivo del Modelo de Visual Paradigm (.vpp)
 
 Para la auditoría y verificación del modelo nativo de la capa cliente en **Visual Paradigm**, se facilita el enlace directo de descarga del archivo de proyecto:
 
