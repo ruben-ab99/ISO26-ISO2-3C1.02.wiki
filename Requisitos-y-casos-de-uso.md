@@ -150,7 +150,7 @@ Para la auditoría y verificación del modelo nativo de la capa cliente en **Vis
 
 * 📄 [Descargar Modelo de Requisitos y Casos de Uso - Cliente (.vpp)](https://raw.githubusercontent.com/wiki/ruben-ab99/ISO26-ISO2-3C1.02/diagramas/Diagramas%20para%20cliente.vpp)
 
-* 📄 [Descargar Modelo de Requisitos y Casos de Uso - Cliente (Actualizado) (.vpp)](https://raw.githubusercontent.com/wiki/ruben-ab99/ISO26-ISO2-3C1.02/diagramas/Diagramas%20para%20cliente%20actualizados.vpp)
+* 📄[Descargar Modelo de Requisitos y Casos de Uso - Cliente (Actualizado) (.vpp)](https://drive.google.com/file/d/1pIlFFKgqjWtXlxOFT9XDLH-JBPsF8eGk/view?usp=drive_link)
 
 
 
