@@ -16,6 +16,7 @@
 | Personal de admisión | CU-12 Gestionar pacientes · CU-13 Gestionar citas · CU-14 Agendas de médicos · CU-15 Listas de espera · CU-16 Informes operativos |
 | Administrador | CU-17 Configurar parámetros · CU-18 Roles y permisos · CU-19 Auditoría · CU-20 Integración con sistemas hospitalarios · CU-21 Estadísticas globales |
 | Transversales | CU-22 Autenticarse (SSO) · CU-23 Visualizar imágenes DICOM · CU-24 Consultar catálogo de pruebas |
+| Calidad (transversales) | CU-25 Proteger y auditar el acceso (seguridad) · CU-26 Continuidad del servicio (fiabilidad) · CU-27 Interoperar con sistemas hospitalarios (compatibilidad) · CU-28 Uso desde varias plataformas (portabilidad) · CU-29 Evolucionar sin romper módulos (mantenibilidad) |
  
 ---
  
@@ -65,23 +66,34 @@ Las horas de cada caso de uso se han estimado según su complejidad (S = simple,
 | 24 | CU-21 | 7 | S | 0,4 | 0,8 | 0,8 | 1,35 | 0,6 | 3,95 |
 | | **Total** | | | **20,4** | **32,8** | **40,8** | **59,85** | **30,6** | **184,45** |
  
+| CDU | Se trabaja en | Qué se hace | Horas con IA | Reparto |
+| :--- | :--- | :--- | :---: | :--- |
+| **CU-25** | It1 (CU-22, CU-18) e It7 (CU-19) | Pruebas de autorización por rol y de registro de accesos | 6 | It1: 3,5<br>It7: 2,5 |
+| **CU-27** | It1 (CU-20), It2 (CU-09, CU-23) e ItN | Pruebas de contrato con stubs y simuladores DICOM/HL7/FHIR | 9 | It1: 2<br>It2: 4<br>ItN: 3 |
+| **CU-29** | It0 y cada iteración | Reglas de dependencias, cobertura y revisión en el build | 6,5 | It0: 3<br>It1–It7: 0,5 cada una |
+| **CU-26** | ItN | Prueba de fallo y recuperación | 4 | ItN: 4 |
+| **CU-28** | ItN | Pruebas del cliente por plataforma | 6 | ItN: 6 |
+| **TOTAL** | | | **31,5** | |
+
 Cada caso de uso se hace en cinco fases (R, A, D, I y P) y la suma de las cinco da el tiempo del caso. Las iteraciones **no se solapan**, y como no todos los casos de uso justifican una iteración propia, **cada iteración agrupa los casos de uso de una misma prioridad que forman un módulo Maven** (en Elaboración, los de prioridad 1 y 2; en Construcción, los de prioridad 3 a 7). Esto da **7 iteraciones de casos de uso (It1–It7)**, más la iteración inicial (It0) y la final (ItN).
  
 ### Detalle de las iteraciones
  
 Las horas son de equipo humano y la reserva (15 %) cubre el sesgo de optimismo de la IA y las reuniones de seguimiento.
  
-| Iter. | Casos de uso | R | A | D | I | P | Base | Reserva | **Horas** | **Coste** | Responsable | Revisor/tester |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| It1 | CU-22, CU-18, CU-20 | 3,2 | 5,2 | 6,4 | 9,45 | 4,8 | 29,05 | 3,95 | **33** | **660 €** | Raúl | Silviu |
-| It2 | CU-09, CU-23, CU-10 | 3,2 | 5,2 | 6,4 | 9,45 | 4,8 | 29,05 | 3,95 | **33** | **660 €** | Álvaro Meléndez | Raúl |
-| It3 | CU-24, CU-17, CU-12 | 2,0 | 3,2 | 4,0 | 5,85 | 3,0 | 18,05 | 2,95 | **21** | **420 €** | Rubén | Javier |
-| It4 | CU-02, CU-14, CU-13, CU-15 | 3,6 | 5,6 | 7,2 | 10,35 | 5,4 | 32,15 | 4,85 | **37** | **740 €** | Javier | Álvaro Martínez |
-| It5 | CU-06, CU-07, CU-08, CU-05 | 3,6 | 6,0 | 7,2 | 10,8 | 5,4 | 33,0 | 5,0 | **38** | **760 €** | Silviu | Rubén |
-| It6 | CU-01, CU-03, CU-04 | 2,0 | 3,2 | 4,0 | 5,85 | 3,0 | 18,05 | 2,95 | **21** | **420 €** | Álvaro Martínez | Álvaro Meléndez |
-| It7 | CU-19, CU-11, CU-16, CU-21 | 2,8 | 4,4 | 5,6 | 8,1 | 4,2 | 25,1 | 3,9 | **29** | **580 €** | Raúl | Javier |
-| | **Total It1–It7** | 20,4 | 32,8 | 40,8 | 59,85 | 30,6 | 184,45 | 27,55 | **212** | **4.240 €** | | |
- 
+| Iter. | Fechas | Horas (antes &rarr; ahora) | Coste | Release |
+| :--- | :--- | :---: | :---: | :--- |
+| **It0** | 5/10 - 11/10 | 50 &rarr; 53 | 1.060 € | v0.0.1 |
+| **It1** | 12/10 - 15/10 | 33 &rarr; 39 | 780 € | v0.1.0 |
+| **It2** | 15/10 - 20/10 | 33 &rarr; 37,5 | 750 € | v0.2.0 (línea base) |
+| **It3** | 20/10 - 22/10 | 21 &rarr; 21,5 | 430 € | v0.3.0 |
+| **It4** | 22/10 - 27/10 | 37 &rarr; 37,5 | 750 € | v0.4.0 |
+| **It5** | 27/10 - 30/10 | 38 &rarr; 38,5 | 770 € | v0.5.0 |
+| **It6** | 30/10 - 3/11 | 21 &rarr; 21,5 | 430 € | v0.6.0 |
+| **It7** | 3/11 - 5/11 | 29 &rarr; 32 | 640 € | v0.7.0 |
+| **ItN** | 5/11 - 19/11 | 100 &rarr; 113 | 2.260 € | v1.0.0-rc.1 (13/11) y v1.0.0 (19/11) |
+| **Total** | | **362 &rarr; 393,5** | **7.870 €** | |
+
 Dentro de cada iteración, las seis personas se reparten el trabajo en parejas. Un par diseña los casos de prueba mientras otro diseña y revisa la implementación de los agentes. El responsable lidera y el revisor audita el código y ejecuta las pruebas, siempre una persona distinta del autor.
  
 ---
@@ -169,32 +181,37 @@ Dentro de cada iteración, las seis personas se reparten el trabajo en parejas. 
  
 **Fase de Inicio:**
 - **Iteración:** It0
-- **Coste:** 1.000 €
-- **Duración:** 50 h (5 días laborables)
+- **Coste:** 1.060 €
+- **Duración:** 53 h (5 días laborables)
 - **Descripción:** se establece la visión general del proyecto, los objetivos, los requisitos y casos de uso y el plan, y se prepara el entorno (repositorio, Maven, wiki y tablero). Una sola iteración basta porque el alcance ya viene acotado por el enunciado.
 
 **Fase de Elaboración:**
 - **Iteraciones:** It1 – It2
-- **Coste:** 1.320 €
-- **Duración:** 66 h (5,5 días laborables)
+- **Coste:** 1.530 €
+- **Duración:** 76.5 h (7 días laborables)
 - **Descripción:** se estabiliza la arquitectura y se tratan los riesgos más altos. It1 cubre seguridad e integración (CU-22, CU-18, CU-20), que condicionan al resto. It2 cubre informes e imágenes DICOM (CU-09, CU-23, CU-10), de riesgo alto por depender de sistemas externos, que se simulan con stubs. Se separan en dos porque una valida la base transversal y la otra el riesgo de integración externa.
 
 **Fase de Construcción:**
 - **Iteraciones:** It3 – It7
-- **Coste:** 2.920 €
-- **Duración:** 146 h (12,2 días laborables)
+- **Coste:** 3020 €
+- **Duración:** 151 h (13 días laborables)
 - **Descripción:** se añade funcionalidad sobre la línea base agrupando los casos de uso por módulo: administración y catálogo, citación, prescripciones, portal del paciente y analítica. El orden respeta las dependencias y da prioridad al flujo clínico sobre las estadísticas.
 
 **Fase de Transición:**
 - **Iteración:** ItN
-- **Coste:** 2.000 €
-- **Duración:** 100 h (8,3 días laborables)
+- **Coste:** 2.260 €
+- **Duración:** 113 h (10 días laborables)
 - **Descripción:** integración de módulos, pruebas de integración y de sistema, corrección de defectos, despliegue, manual de usuario y cierre. Sus tareas están encadenadas, por lo que forman una única iteración.
 ### Resumen de coste y fecha final
  
+
 | | Con IA | Sin IA |
-|---|---|---|
-| Horas | 362 | 451,5 |
-| Coste | **7.240 €** (6.689 € sin reserva) | 9.030 € |
-| Fin del desarrollo | **16/11/2026** | 26/11/2026 |
-| Margen hasta el 15/12 | ≈ 4 semanas | ≈ 2,5 semanas |
+| :--- | :--- | :--- |
+| **Horas** | 393,5 | 491 |
+| **Coste** | 7.870 € (7.319 € sin reserva)* | 9.820 € |
+| **Fin del desarrollo** | 20/11/2026 | 01/12/2026 |
+| **Margen hasta el 15/12** | ≈ 3,5 semanas | ≈ 2 semanas |
+
+
+
+
