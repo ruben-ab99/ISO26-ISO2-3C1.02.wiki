@@ -66,18 +66,18 @@ Los POM de módulo heredan del padre; versiones de plugins y dependencias se cen
 ### 1.6 Plan de versiones (Semantic Versioning)
 Versión `vMAYOR.MENOR.PARCHE`. Hasta `v1.0.0` los contratos cliente–servidor pueden cambiar (`0.y.z`). Al cerrar cada iteración se crea `release/x.y.z`, se fusiona en `main` y se etiqueta.
 
-| Release | Fecha plan | Iteración | Contenido | Fecha real |
-| :--- | :--- | :--- | :--- | :--- |
-| v0.0.1 | 11/10 | It0 | Estructura Maven y documentación | *(pendiente)* |
-| v0.1.0 | 14/10 | It1 | Seguridad, roles e integración (contratos) | *(pendiente)* |
-| v0.2.0 | 19/10 | It2 | **Línea base de la arquitectura**: informes e imágenes DICOM | *(pendiente)* |
-| v0.3.0 | 21/10 | It3 | Catálogo, parámetros y pacientes | *(pendiente)* |
-| v0.4.0 | 26/10 | It4 | Citación, agendas y notificaciones | *(pendiente)* |
-| v0.5.0 | 29/10 | It5 | Solicitud y seguimiento de pruebas | *(pendiente)* |
-| v0.6.0 | 2/11 | It6 | Portal del paciente | *(pendiente)* |
-| v0.7.0 | 4/11 | It7 | Analítica y auditoría | *(pendiente)* |
-| v1.0.0-rc.1 | 10/11 | ItN | Sistema integrado y probado | *(pendiente)* |
-| v1.0.0 | 16/11 | ItN | Entrega del producto | *(pendiente)* |
+| Release | Plan original | Plan de recuperación | Iteración | Contenido | Fecha real |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| v0.0.1 | 11/10 | - | It0 | Estructura Maven y documentación | Sin liberar |
+| v0.1.0 | 15/10 | 11/11 | It1 | Seguridad, roles e integración (contratos) | Sin liberar |
+| v0.2.0 | 20/10 | 13/11 | It2 | **Línea base de la arquitectura**: informes e imágenes DICOM | Sin liberar |
+| v0.3.0 | 22/10 | 16/11 | It3 | Catálogo, parámetros y pacientes | Sin liberar |
+| v0.4.0 | 27/10 | 18/11 | It4 | Citación, agendas y notificaciones | Sin liberar |
+| v0.5.0 | 30/10 | 20/11 | It5 | Solicitud y seguimiento de pruebas | Sin liberar |
+| v0.6.0 | 3/11 | 23/11 | It6 | Portal del paciente | Sin liberar |
+| v0.7.0 | 5/11 | 25/11 | It7 | Analítica y auditoría | Sin liberar |
+| v1.0.0-rc.1 | 13/11 | 30/11 | ItN | Sistema integrado y probado | Sin liberar |
+| v1.0.0 | 19/11 | 3/12 | ItN | Entrega del producto | Sin liberar |
 
 **Versión de cada componente.** Cada módulo nace en `0.1.0` en su iteración. Sube MENOR si cambia su contrato antes de `1.0.0` y PARCHE si solo se corrige. En ItN todos pasan a `1.0.0`. 
 
