@@ -36,7 +36,7 @@ El proyecto se desarrolla simulando un entorno profesional real, aplicando el **
 
 | 📝 Ingeniería de Requisitos | 🗓️ Planificación PUD | 🏗️ Arquitectura y Diseño |
 | :---: | :---: | :---: |
-| **[[Requisitos y casos de uso]]** | **[[Planificación]]** | **[[Decisiones]]** |
+| **[[Requisitos y casos de uso]]** | **[[PUD]]** | **[[Decisiones]]** |
 | *Catálogo de pruebas médicas y CDU* | *Costes, iteraciones y releases* | *DECISIONS.md y modelo MVC* |
 
 ---
