@@ -156,10 +156,17 @@ A continuación, se representa la vista de casos de uso correspondiente al backe
 
 ![Diagrama de Casos de Uso del Servidor](https://github.com/user-attachments/assets/562b52e5-06f6-47fb-96fd-92a1ae5fdd89)
 
-## Diagrama de requisitos de calidad
+## Diagrama de Requisitos de Calidad
+
 El diagrama agrupa los requisitos no funcionales del sistema según las características de calidad de la norma ISO/IEC 25010 (seguridad, compatibilidad, portabilidad, fiabilidad y mantenibilidad). Cada requisito está trazado («trace») a los casos de uso a los que afecta.
-## Diagrama de casos de uso de calidad 
+
+![Diagrama de Requisitos de Calidad](https://github.com/user-attachments/assets/e5fa495b-c1a0-49c5-99af-51eb89c4af7b)
+
+## Diagrama de Casos de Uso de Calidad 
+
 El diagrama recoge las funcionalidades del sistema de gestión de radiodiagnóstico del SESCAM y los actores que las utilizan: pacientes, médicos, personal administrativo y administradores, junto con los sistemas hospitalarios externos (SSO, HCE, RIS/PACS y admisión). También muestra las relaciones «include» y «extend» entre casos de uso.
+
+![Diagrama de Casos de Uso de Calidad](https://github.com/user-attachments/assets/5c2d3050-c078-4472-9b14-2eac23b4a3e0)
 
 ## 📦 5. Archivo del Modelo de Visual Paradigm (.vpp)
 
@@ -168,6 +175,7 @@ Para la auditoría y verificación del modelo nativo de la capa cliente en **Vis
 * 📄 [Descargar Modelo de Requisitos y Casos de Uso - Cliente (.vpp)](https://raw.githubusercontent.com/wiki/ruben-ab99/ISO26-ISO2-3C1.02/diagramas/Diagramas%20para%20cliente.vpp)
 
 * 📄[Descargar Modelo de Requisitos y Casos de Uso - Cliente (Actualizado) (.vpp)](https://drive.google.com/file/d/1pIlFFKgqjWtXlxOFT9XDLH-JBPsF8eGk/view?usp=drive_link)
+
 
 
 
