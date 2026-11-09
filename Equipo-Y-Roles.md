@@ -1,60 +1,36 @@
-# 🧑‍💻 Equipo y Roles
- 
-El equipo 3C1.02 está formado por **6 personas** con perfil junior y sin especialidad fija, cada una con una dedicación de 10 h/semana (60 h/semana de equipo). La IA se incorpora como un miembro no humano: una herramienta que propone, mientras la responsabilidad final recae en los integrantes humanos.
- 
-## 1. Integrantes y roles
- 
-| Integrante | Rol | Responsabilidad principal |
-| :--- | :--- | :--- |
-| Rubén Alamino | Coordinador y Responsable de Wiki | Coordina al equipo, mantiene la wiki y la documentación estructural y custodia la línea base de requisitos |
-| Álvaro Meléndez | Experto en GitHub y Git Flow | Tablero Kanban, protección de ramas, issues, releases y tags |
-| Javier Casasola | Experto en GitHub y Git Flow | Tablero Kanban, protección de ramas, issues, releases y tags |
-| Raúl Martínez | Experto en Maven y Arquitectura | Co-responsable del repositorio; POM padre, módulos y contratos |
-| Silviu-Daniel Zamfir | Experto en Maven y Arquitectura | POM padre, módulos y contratos; diagramas UML |
-| Álvaro Martínez | Secretario; Maven y Arquitectura | Redacta las actas y documenta decisiones y compromisos; apoyo en Maven |
- 
-Todos los integrantes pueden desempeñar cualquier disciplina (requisitos, análisis, diseño, implementación y pruebas); el rol indica la responsabilidad principal, no una especialidad exclusiva. Cada integrante redacta además su aportación en [[Autoevaluacion y experiencia]].
- 
-## 2. Responsables y revisores por iteración
- 
-| Iteración | Módulo | Responsable | Revisor/tester |
+# 👥 Equipo y roles
+
+Roles acordados en el [Acta 1](Acta-1) (18/10/2026). Reunión semanal de seguimiento: **domingos a las 13:00**.
+
+| Miembro | GitHub | Rol | Responsabilidades |
 | :--- | :--- | :--- | :--- |
-| It1 | `seguridad-integracion` | Raúl | Silviu |
-| It2 | `informes-imagenes` | Álvaro Meléndez | Raúl |
-| It3 | `catalogo-admin` | Rubén | Javier |
-| It4 | `citacion` | Javier | Álvaro Martínez |
-| It5 | `prescripciones` | Silviu | Rubén |
-| It6 | `portal-paciente` | Álvaro Martínez | Álvaro Meléndez |
-| It7 | `analitica-auditoria` | Raúl | Javier |
- 
-El responsable lidera la iteración y el revisor audita el código y ejecuta las pruebas, siempre una persona distinta del autor. Dentro de cada iteración, las seis personas se reparten el trabajo en parejas: un par diseña los casos de prueba mientras otro diseña y revisa la implementación de los agentes.
- 
-## 3. Reparto entre humanos y agentes de IA
- 
-| Actividad | Quién |
-| :--- | :--- |
-| Identificación de requisitos y priorización de casos de uso | Humanos |
-| Planificación del proyecto y estimación | Humanos (contrastada con la IA) |
-| Análisis y diseño de los casos de uso | Humanos |
-| Decisiones de arquitectura y diseño de interfaces y contratos | Humanos |
-| Diseño de los casos de prueba unitarios y de integración | Humanos |
-| Revisión, auditoría y aprobación del código | Humanos |
-| Esqueletos de diseño y propuestas de desglose | Agentes de IA (supervisados) |
-| Implementación de los contratos | Agentes de IA (GitHub Copilot, Claude y Gemini) |
-| Implementación y ejecución de los casos de prueba | Agentes de IA |
-| Propuestas de refactorización | Agentes de IA |
- 
-Principio rector: **el Ingeniero diseña las interfaces y la IA implementa los contratos**. La IA propone, el humano audita y aprueba.
- 
-## 4. Organización y comunicación
- 
-- **Reunión semanal** los domingos a las 13:00 (online, por Discord o Teams). Cada reunión se documenta en [[Actas de reuniones]].
-- **Trazabilidad:** las decisiones y compromisos de cada acta se convierten en issues de GitHub y se siguen en el tablero Kanban del proyecto.
-- **Ramas y revisión:** trabajo en ramas `feature/`, integración mediante pull request y aprobación de otra persona (ver [[Planes de Gestión]]).
-- **Decisiones:** se registran en [[Decisiones]] y en `DECISIONS.MD`.
-## 5. Normas de trabajo
-- El autor de un módulo no lo prueba ni lo aprueba.
-- No se hacen commits directos a `main`.
-- Ningún código generado por IA se fusiona sin revisión humana.
-- Toda decisión de arquitectura se registra antes de implementarse.
- 
+| Rubén Alamino | [@ruben-ab99](https://github.com/ruben-ab99) | Coordinador | Coordina el equipo y convoca la reunión semanal. Mantiene la wiki y la línea base de requisitos. Propietario del repositorio. |
+| Raúl Martínez | [@RaulMartinez30](https://github.com/RaulMartinez30) | Experto en Maven | POM padre, módulos y contratos del proyecto multimódulo. |
+| Silviu-Daniel Zamfir | [@Silviu-Z](https://github.com/Silviu-Z) | Experto en Maven | POM padre, módulos y contratos del proyecto multimódulo. |
+| Álvaro Meléndez | [@Alvaro63374](https://github.com/Alvaro63374) | Experto en GitHub | Tablero Kanban, Git Flow, protección de ramas, releases y etiquetas. |
+| Javier Casasola | [@jcasaasola](https://github.com/jcasaasola) | Experto en GitHub | Tablero Kanban, Git Flow, protección de ramas, releases y etiquetas. |
+| Álvaro Martínez | [@tetraedro1](https://github.com/tetraedro1) | Secretario | Actas de las reuniones, registro de decisiones (`DECISIONS.md`) y compromisos, y documentación de la wiki. |
+
+Profesora de prácticas: Carmen Ormeño.
+
+## Responsables por iteración
+
+Según la [planificación PUD](PUD) (plan de recuperación, sección 6.5) y los [Planes de Gestión](Planes-de-Gestión) (apartado 1.7).
+
+| Iteración | Módulo | Responsable | Revisor / aprobador | Fecha prevista |
+| :--- | :--- | :--- | :--- | :--- |
+| It1 | seguridad-integracion | Raúl Martínez | Silviu-Daniel Zamfir | 11/11 |
+| It2 | informes-imagenes | Álvaro Meléndez | Raúl Martínez | 13/11 |
+| It3 | catalogo-admin | Rubén Alamino | Javier Casasola | 16/11 |
+| It4 | citacion | Javier Casasola | Álvaro Martínez | 18/11 |
+| It5 | prescripciones | Silviu-Daniel Zamfir | Rubén Alamino | 20/11 |
+| It6 | portal-paciente | Álvaro Martínez | Álvaro Meléndez | 23/11 |
+| It7 | analitica-auditoria | Raúl Martínez | Javier Casasola | 25/11 |
+| ItN | integración y despliegue | Todo el equipo | Todo el equipo | 3/12 |
+
+## Reglas de trabajo
+
+- Cada componente tiene un responsable y un revisor distintos: quien implementa un módulo no lo prueba.
+- Nadie aprueba su propio pull request. `main` y `develop` están protegidas (pull request con 1 aprobación).
+- La IA propone y el humano decide: ningún agente aprueba ni fusiona.
+- Cada compromiso de un acta es un issue con responsable, en el [tablero del proyecto](https://github.com/users/ruben-ab99/projects/3).
