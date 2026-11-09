@@ -158,7 +158,8 @@ A continuación, se representa la vista de casos de uso correspondiente al backe
 
 ## Diagrama de requisitos de calidad
 El diagrama agrupa los requisitos no funcionales del sistema según las características de calidad de la norma ISO/IEC 25010 (seguridad, compatibilidad, portabilidad, fiabilidad y mantenibilidad). Cada requisito está trazado («trace») a los casos de uso a los que afecta.
-![Diagrama de requisitos de calidad](diagrama_requisitos_calidad.png)
+## Diagrama de casos de uso de calidad 
+El diagrama recoge las funcionalidades del sistema de gestión de radiodiagnóstico del SESCAM y los actores que las utilizan: pacientes, médicos, personal administrativo y administradores, junto con los sistemas hospitalarios externos (SSO, HCE, RIS/PACS y admisión). También muestra las relaciones «include» y «extend» entre casos de uso.
 
 ## 📦 5. Archivo del Modelo de Visual Paradigm (.vpp)
 
