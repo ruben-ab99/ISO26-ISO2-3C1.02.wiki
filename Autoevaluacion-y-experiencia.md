@@ -40,6 +40,6 @@ En esta sección, los miembros del equipo 3C1.02 reflexionan de forma individual
 ---
 
 ### Álvaro Martínez
-**Rol:** Experto en Maven y Arquitectura
+**Rol:** Secretario (apoyo en Maven y Arquitectura)
 
 > *(Pendiente de redacción por parte del Integrante del Equipo).*
