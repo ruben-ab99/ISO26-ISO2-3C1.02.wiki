@@ -14,9 +14,11 @@
 5. Recordatorio sobre la obligatoriedad de las autoevaluaciones individuales en la Wiki.
 
 ### 🤝 Decisiones y Compromisos Adquiridos
-| Responsable(s) | Decisión / Tarea Acordada | Límite |
-| :--- | :--- | :--- |
-| **Álvaro Meléndez** | **Actualización UML:** Modificar y corregir los diagramas de requisitos y casos de uso actuales según lo comentado en la reunión. | Próxima reunión |
-| **Raúl Martínez, Silviu-Daniel Zamfir** | **Requisitos No Funcionales:** Ampliar la documentación de los casos de uso para detallar e incluir las funcionalidades no funcionales (calidad, rendimiento, seguridad). | Próxima reunión |
-| **Todo el equipo** | **Documento Moodle:** Continuar la redacción del Word, desarrollando los temas de calidad y unificando el trabajo. | 13 Noviembre |
-| **Todo el equipo** | **Autoevaluación Wiki:** Redactar el párrafo de experiencia personal. (Toque de atención general, especialmente para los ausentes). | Esta semana |
+| Responsable(s) | Decisión / Tarea Acordada | Límite | Issue |
+| :--- | :--- | :--- | :--- |
+| **Álvaro Meléndez** | **Actualización UML:** Modificar y corregir los diagramas de requisitos y casos de uso actuales según lo comentado en la reunión. | Próxima reunión | [#7](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/7), [#9](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/9) |
+| **Raúl Martínez, Silviu-Daniel Zamfir** | **Requisitos No Funcionales:** Ampliar la documentación de los casos de uso para detallar e incluir las funcionalidades no funcionales (calidad, rendimiento, seguridad). | Próxima reunión | [#14](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/14), [#15](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/15), [#16](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/16), [#17](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/17) |
+| **Todo el equipo** | **Documento Moodle:** Continuar la redacción del Word, desarrollando los temas de calidad y unificando el trabajo. | 13 Noviembre | [#13](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/13) |
+| **Todo el equipo** | **Autoevaluación Wiki:** Redactar el párrafo de experiencia personal. (Toque de atención general, especialmente para los ausentes). | Esta semana | [#12](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/12) |
+
+> *Trazabilidad: columna «Issue» añadida el 09/11/2026 por el secretario.*
