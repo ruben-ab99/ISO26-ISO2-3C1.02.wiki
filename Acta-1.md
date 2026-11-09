@@ -14,13 +14,15 @@
 
 ### 🤝 Decisiones y Compromisos Adquiridos
 
-| Responsable(s) | Decisión / Tarea Acordada | Fecha / Límite |
-| :--- | :--- | :--- |
-| **Todo el equipo** | **Reunión semanal fija:** Se acuerda realizar las reuniones de seguimiento todos los domingos. | Domingos a las 13:00 |
-| **Raúl y Silviu** | **Rol asignado:** Expertos en Maven. Se encargarán de la configuración base del proyecto multimódulo. | Transversal |
-| **Álvaro y Javier** | **Rol asignado:** Expertos en GitHub. Se encargarán de configurar el tablero Kanban (Projects) y velar por Git Flow. | Transversal |
-| **Rubén** | **Rol asignado:** Coordinación. (Mantenimiento de la documentación estructural). | Transversal |
-| **Alvaro** | **Rol asignado:** Secretario. (redactar las actas de las reuniones, documentar decisiones y compromisos del equipo). | Transversal |
+| Responsable(s) | Decisión / Tarea Acordada | Fecha / Límite | Issue |
+| :--- | :--- | :--- | :--- |
+| **Todo el equipo** | **Reunión semanal fija:** Se acuerda realizar las reuniones de seguimiento todos los domingos. | Domingos a las 13:00 | — |
+| **Raúl y Silviu** | **Rol asignado:** Expertos en Maven. Se encargarán de la configuración base del proyecto multimódulo. | Transversal | [#3](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/issues/3) |
+| **Álvaro Meléndez y Javier** | **Rol asignado:** Expertos en GitHub. Se encargarán de configurar el tablero Kanban (Projects) y velar por Git Flow. | Transversal | [Tablero](https://github.com/users/ruben-ab99/projects/3) |
+| **Rubén** | **Rol asignado:** Coordinación. (Mantenimiento de la documentación estructural). | Transversal | — |
+| **Álvaro Martínez** | **Rol asignado:** Secretario. (redactar las actas de las reuniones, documentar decisiones y compromisos del equipo). | Transversal | — |
 
 ### 📌 Notas Adicionales
 *   *Nota metodológica:* Se recuerda a los expertos en GitHub que la gestión de ramas debe seguir Git Flow estrictamente, bloqueando los commits directos a `main` y exigiendo Pull Requests.
+
+> *Trazabilidad: columna «Issue» y nombres completos añadidos el 09/11/2026 por el secretario.*
