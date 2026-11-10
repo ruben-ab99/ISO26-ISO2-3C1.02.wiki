@@ -227,7 +227,11 @@ El calendario de las secciones anteriores es la **línea base original**. Esta s
 
 ### 6.1 Estado real
 - **Hecho:** requisitos y casos de uso (CU-01 a CU-29), diagramas de requisitos y casos de uso del cliente y del servidor, planificación PUD, estructura Maven multimódulo (PR #3, 19/10), integración continua con GitHub Actions y registro de decisiones (ADR-001).
+
 - **No hecho:** ninguna iteración de construcción (It1 a It7) tiene código en el repositorio; no hay tags ni ramas `release/`. Solo existe el test de arranque del servidor.
+
+- **En curso:** desde el 9/11 se trabaja en It1 (CU-22, autenticación SSO). Todavía no hay código de ninguna iteración integrado en `develop`, ni tags ni ramas `release/`.
+
 - **Horas reales imputadas:** durante It0 no se llevó un registro de horas (no consta en el repositorio ni en la wiki). Las horas reales se reconstruirán a partir de los commits, los issues y las actas y se incorporarán a esta sección. A partir del 9/11 las horas reales se anotan en cada issue.
 
 ### 6.2 Comparación con el plan
@@ -253,8 +257,8 @@ Quedan **340,5 h** del plan (It1 a It7: 227,5 h; ItN: 113 h), sin contar el docu
 
 *(Cálculo con la convención del supuesto 1: lunes a viernes, festivos recuperados en fin de semana.)*
 
-### 6.5 Plan de recuperación (propuesta a ratificar en el Acta 4, 8/11)
-Se propone una dedicación de **15 h/semana por persona** desde el 9/11. Mantener 10 h/semana haría terminar el desarrollo hacia el 16/12, después de la entrega, y con 20 h/semana (≈ 27/11) la dedicación exigida sería el doble de la planificada. Con 15 h/semana el desarrollo termina hacia el 3/12 y quedan casi dos semanas para las prácticas de pruebas y mantenimiento. Calendario resultante:
+### 6.5 Plan de recuperación
+Después de hablarlo en el acta 4, hemos puesto en común, realizar una dedicación de **15 h/semana por persona** desde el 9/11. Mantener 10 h/semana haría terminar el desarrollo hacia el 16/12, después de la entrega, y con 20 h/semana (≈ 27/11) la dedicación exigida sería el doble de la planificada. Con 15 h/semana el desarrollo termina hacia el 3/12 y quedan casi dos semanas para las prácticas de pruebas y mantenimiento. Calendario resultante:
 
 | Iteración | Plan original | Plan de recuperación | Release |
 | :--- | :--- | :--- | :--- |
