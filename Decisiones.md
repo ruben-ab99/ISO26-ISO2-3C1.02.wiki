@@ -1,78 +1,105 @@
-# 🏛️ Decisiones de Arquitectura y Modelo MVC
- 
-Esta página resume el registro de decisiones del proyecto (`DECISIONS.MD` del repositorio, que es la fuente) y describe el modelo MVC sobre el que se construye el sistema. Cada decisión indica su **estado**: *Aprobado* (acordado y reflejado en la wiki o en actas), *Propuesto* (pendiente de ratificar en reunión) o *Abierto* (aún sin decidir).
- 
-## 1. Registro de decisiones (DECISIONS.md)
- 
-| ID | Decisión | Estado | Origen |
+# 🏗️ Decisiones de Arquitectura y Modelo MVC
+
+Esta página resume el registro de decisiones de arquitectura del proyecto (unificado y sincronizado con el archivo `DECISIONS.MD` ubicado en la raíz del repositorio) y describe la arquitectura **Modelo-Vista-Controlador (MVC)** sobre la que se construye el sistema de radiodiagnóstico del SESCAM.
+
+---
+
+## 📋 1. Registro de Decisiones de Arquitectura (ADRs)
+
+### Tabla Resumen de Decisiones
+
+| ID | Decisión | Estado | Origen / Trazabilidad |
 | :--- | :--- | :--- | :--- |
-| ADR-001 | Proyecto Maven multimódulo con POM padre, `servidor` y `cliente` | Aprobado | 19/10, PR #3 |
-| ADR-002 | Módulo `contratos` con las interfaces y DTO compartidos | Propuesto | Plan de Configuración (1.4); ratificar en Acta 4 (8/11) |
-| ADR-003 | Relación 1 RF : 1 CU y agrupación de los CU en iteraciones por módulo | Aprobado | PUD, supuesto 4 |
-| ADR-004 | Orden de las iteraciones por dependencias, riesgo, valor y cohesión | Aprobado | PUD, sección 2 |
-| ADR-005 | Equipo polivalente, autor distinto del tester y reparto humano/IA | Aprobado | PUD, supuestos 6 y 7 |
-| ADR-006 | Reserva de contingencia del 15 % y licencias de IA a 0 € | Aprobado | PUD, supuestos 8 y 9 |
-| ADR-007 | Git Flow, pull requests obligatorios, Conventional Commits y SemVer | Aprobado | Acta 1; Plan de Configuración |
-| ADR-008 | Requisitos no funcionales como casos de uso de calidad (CU-25 a CU-29) | Aprobado (pesos por ratificar) | Acta 3; issue #14 |
-| ADR-009 | Auditoría humana de todo el código generado por IA | Aprobado | Acta 1; Plan de Configuración (1.9) |
-| ADR-010 | Stack: Java, Maven, GitHub (Actions), Visual Paradigm y agentes de IA | Aprobado, con un punto abierto | Enunciado |
- 
-### ADR-001: Arquitectura multimódulo en Maven
-- **Contexto:** el enunciado exige una arquitectura cliente-servidor con distintos tipos de cliente y componentes que evolucionen de forma independiente.
-- **Decisión:** POM padre que centraliza versiones y plugins, módulo `servidor` (lógica de negocio e integración con los servicios del SESCAM) y módulo `cliente` (interfaz de usuario).
-- **Consecuencias:** menor acoplamiento entre presentación y negocio, compilación desde la raíz y posibilidad de que la IA implemente contratos de forma aislada. Exige control estricto de paquetes y del ciclo de vida de Maven.
-### ADR-002: Módulo `contratos`
-- **Contexto:** el CU-29 exige que los módulos solo dependan de interfaces, y el enunciado indica que "el ingeniero diseña las interfaces; la IA implementa los contratos".
-- **Decisión:** crear el módulo `contratos` con las interfaces y los DTO compartidos entre cliente y servidor. Ningún módulo depende de la implementación de otro. Amplía la estructura de ADR-001.
-- **Consecuencias:** desacopla los módulos y permite sustituir implementaciones; el build puede comprobar las dependencias. Añade un módulo que hay que mantener estable.
-### ADR-003: 1 RF : 1 CU y agrupación por módulo
-- **Contexto:** el enunciado sugiere 1 RF : 1 CU y 1 CU : 1 iteración, pero con 10 h/semana por persona, 24 iteraciones de 4 a 11 horas no son operativas.
-- **Decisión:** se mantiene 1 RF : 1 CU y se agrupan los CU cohesionados de igual prioridad en una iteración, que produce un módulo Maven (7 iteraciones, It1 a It7).
-- **Consecuencias:** menos sobrecarga de gestión y releases con sentido funcional; la trazabilidad por CU se conserva en la tabla de horas.
-### ADR-004: Criterios de orden de las iteraciones
-- **Decisión:** se ordena por este orden de criterios: dependencias (un caso incluido va antes), riesgo (SSO, roles, integración, DICOM e informes se atacan primero), valor para el cliente (flujo clínico antes que estadísticas) y cohesión por módulo.
-- **Consecuencias:** los riesgos altos se tratan en la Elaboración; las iteraciones no se solapan.
-### ADR-005: Equipo polivalente y reparto humano/IA
-- **Decisión:** los seis integrantes tienen el mismo perfil junior y pueden hacer cualquier disciplina; quien implementa un módulo no lo prueba. Los humanos deciden y diseñan; los agentes implementan y ejecutan pruebas.
-- **Consecuencias:** el esfuerzo se estima con una reducción del 20 % en requisitos, análisis y diseño, del 55 % en implementación y del 40 % en pruebas. Son hipótesis que se recalibrarán con las horas reales.
-### ADR-006: Contingencia y licencias
-- **Decisión:** reserva del 15 % sobre el desarrollo por el sesgo de optimismo de la IA y las reuniones; licencias de IA a 0 € (Copilot y Gemini con licencia de estudiante, Claude con plan gratuito).
-- **Consecuencias:** el presupuesto solo incluye mano de obra; si se contrata alguna suscripción hay que sumarla.
-### ADR-007: Gestión de la configuración
-- **Decisión:** Git Flow (`main`, `develop`, `feature/`, `release/`, `hotfix/`), sin commits directos a `main`, pull requests con una aprobación de otra persona, Conventional Commits y Semantic Versioning.
-- **Consecuencias:** cada cambio es trazable y revisado; el detalle está en el Plan de Gestión de Configuración.
-### ADR-008: Requisitos no funcionales como casos de uso de calidad
-- **Contexto:** el Tema 3 pide derivar requisitos funcionales y no funcionales según ISO 25010 (*quality by design*).
-- **Decisión:** cinco casos de uso de calidad (seguridad 30 %, fiabilidad 25 %, compatibilidad 20 %, mantenibilidad 15 % y portabilidad 10 %), cada uno con criterio medible y verificación. Se vigilan sin CU propio la adecuación funcional, el desempeño y la capacidad de uso.
-- **Consecuencias:** la calidad es verificable y trazable. Pesos y umbrales son una propuesta inicial que se ratifica en reunión.
-### ADR-009: Auditoría humana del código de IA
-- **Decisión:** todo el código generado por IA se inspecciona, prueba y aprueba por un humano distinto del autor antes de fusionarse. La IA propone y el humano audita.
-- **Consecuencias:** la revisión humana limita la velocidad, pero evita decisiones arquitectónicas por omisión y deuda técnica.
-### ADR-010: Stack y herramientas
-- **Decisión:** Java con Maven y JUnit, GitHub (repositorio, Projects, Actions y wiki), Visual Paradigm para el modelado UML y agentes de IA como herramienta de apoyo.
-- **Punto abierto:** unificar la versión de Java; el `README` indica Java 25, pero el POM y el workflow de GitHub Actions usan Java 21.
-## 2. Decisiones abiertas
-- **Protocolo de comunicación cliente-servidor** (tecnología y formato de los contratos).
-- **Persistencia** de los datos (tecnología de base de datos).
-- **Versión de Java** (ver ADR-010).
-- **Ratificación de pesos y umbrales** de los casos de uso de calidad (ADR-008).
-- **Herramientas de análisis de calidad** del build (cobertura, reglas de dependencias, complejidad).
-## 3. Modelo MVC
- 
-El sistema aplica el patrón **Modelo-Vista-Controlador** sobre una arquitectura cliente-servidor multicapa. El módulo `contratos` define las interfaces entre capas, de modo que cada módulo se comunica con los demás solo a través de ellas (programación orientada a interfaces).
- 
-<img width="854" height="480" alt="Gemini_Generated_Image_c672mvc672mvc672" src="https://github.com/user-attachments/assets/9721f47d-b15b-44f3-9860-770c7cd2255f" />
- 
-| Capa MVC | Módulos | Responsabilidad |
+| **ADR-001** | Proyecto Maven multimódulo con POM padre, servidor y cliente | Aprobado | PR #3 · Acta 1 |
+| **ADR-002** | Módulo de contratos para interfaces y DTOs compartidos | Aprobado | Plan de Configuración · Issue #3 |
+| **ADR-003** | Mapeo 1 RF : 1 CU (24 Casos de Uso funcionales) | Aprobado | Issue #4 · Wiki Requisitos |
+| **ADR-004** | Agrupación de CUs por módulo Maven (n CU : 1 iteración) | Aprobado | Issue #10 · Wiki PUD |
+| **ADR-005** | Equipo polivalente, autor distinto del tester y reparto humano/IA | Aprobado | Issues #10 y #17 · Wiki PUD |
+| **ADR-006** | Reserva de contingencia del 15% y licencias de IA a 0 € | Aprobado | Wiki PUD · Planes de Gestión |
+| **ADR-007** | Git Flow, Pull Requests obligatorios, Conventional Commits y SemVer | Aprobado | Acta 1 · Plan de Configuración |
+| **ADR-008** | Requisitos no funcionales como casos de uso de calidad (CU-25 a CU-29) | Aprobado | Acta 3 · Issues #14, #15, #16 |
+| **ADR-009** | Auditoría humana obligatoria de todo el código generado por IA | Aprobado | Acta 1 · Plan de Configuración |
+| **ADR-010** | Stack tecnológico: Java 21 LTS, Maven, GitHub Actions y Visual Paradigm | Aprobado | Enunciado · README |
+
+---
+
+### Desglose Detallado de Decisiones
+
+#### 📌 ADR-001: Arquitectura multimódulo en Maven
+* **Contexto:** Se requiere desarrollar una arquitectura cliente-servidor para la gestión de radiodiagnóstico del SESCAM con componentes que evolucionen de forma independiente.
+* **Decisión:** Crear un POM padre (`radiodiagnostico`) que centralice dependencias y versiones, con submódulos independientes (`servidor` y `cliente`).
+* **Consecuencias:** Desacoplamiento entre presentación y backend, compilación unificada desde la raíz mediante `mvn clean verify` y gestión limpia de versiones.
+
+#### 📌 ADR-002: Módulo de Contratos e Interfaces
+* **Contexto:** Se debe garantizar la mantenibilidad y modularidad (CU-29), asegurando que los módulos solo dependan de interfaces orientadas al principio de *diseño por contrato*.
+* **Decisión:** Definir interfaces Java claras en la capa backend/servidor antes de la implementación concretada por desarrolladores o agentes de IA.
+* **Consecuencias:** Independencia de la implementación interna, facilidad para sustituir clases concretas y posibilitar la generación de pruebas aisladas mediante stubs.
+
+#### 📌 ADR-003: Mapeo 1 RF : 1 CU (24 Casos de Uso Funcionales)
+* **Contexto:** El enunciado especifica las necesidades funcionales del sistema SESCAM distribuidas por actores.
+* **Decisión:** Mapear cada requisito funcional a un caso de uso (CU-01 a CU-21) e incorporar 3 CUs transversales funcionales: **CU-22 Autenticarse (SSO)**, **CU-23 Visualizar imágenes DICOM** y **CU-24 Consultar catálogo de pruebas**.
+* **Consecuencias:** Trazabilidad directa de 24 casos de uso funcionales completos. CU-22 condiciona el acceso y la seguridad, situándose en la primera iteración de Elaboración (It1).
+
+#### 📌 ADR-004: Agrupación de CUs por Módulo e Iteración
+* **Contexto:** Realizar 24 iteraciones independientes (1 CU : 1 iteración) generaba sobrecarga inasumible de gestión.
+* **Decisión:** Agrupar casos de uso cohesionados por módulo Maven en 7 iteraciones de construcción/elaboración (It1 a It7), respetando dependencias, riesgo, valor para el cliente y cohesión.
+* **Consecuencias:** Generación de entregables con sentido funcional en releases ordenadas (v0.1.0 a v0.7.0) y reducción de la sobrecarga de gestión.
+
+#### 📌 ADR-005: Organización del Equipo y Reparto Humano / IA
+* **Contexto:** El equipo consta de 6 integrantes con dedicación semanal planificada.
+* **Decisión:** Asumir un equipo polivalente donde **quien implementa un módulo nunca realiza sus pruebas**. Los humanos asumen el análisis, diseño y validación; los agentes de IA apoyan en la generación de código y pruebas.
+* **Consecuencias:** Reducción estimada de esfuerzo (-20% en R/A/D, -55% en implementación, -40% en pruebas) sujeta a recalibración periódica con las horas reales.
+
+#### 📌 ADR-006: Reserva de Contingencia y Presupuesto de Herramientas
+* **Contexto:** Se requiere estimar costes realistas mitigando el sesgo de optimismo de la IA.
+* **Decisión:** Establecer una reserva de contingencia del 15% sobre las horas funcionales y utilizar herramientas de IA con licencias educativas/gratuitas (Copilot, Gemini, Claude) con coste directo de 0 €.
+* **Consecuencias:** Control estricto del presupuesto centrado en horas hombre (20 €/h) sin costes añadidos de licencias software.
+
+#### 📌 ADR-007: Estrategia de Ramificación y Gestión de Configuración (Git Flow)
+* **Contexto:** Necesidad de garantizar la trazabilidad de cambios en un entorno colaborativo.
+* **Decisión:** Adoptar Git Flow con ramas `main`, `develop` y ramas de funcionalidad `feature/`. Prohibidos los commits directos a `main` y `develop`. Aplicar Semantic Versioning (SemVer) y Conventional Commits.
+* **Consecuencias:** Todo cambio requiere un Issue previo, desarrollo en rama propia y un Pull Request integrado mediante integración continua (CI).
+
+#### 📌 ADR-008: Requisitos No Funcionales como Casos de Uso de Calidad (ISO 25010)
+* **Contexto:** Formalización de la calidad del producto según ISO 25010 (*Quality by Design*).
+* **Decisión:** Definir 5 CUs de calidad transversales con pesos específicos: **CU-25 Seguridad (30%)**, **CU-26 Fiabilidad (25%)**, **CU-27 Compatibilidad (20%)**, **CU-29 Mantenibilidad (15%)** y **CU-28 Portabilidad (10%)**.
+* **Consecuencias:** La calidad no es una fase final sino una condición verificable en cada build mediante criterios medibles y pruebas automatizadas.
+
+#### 📌 ADR-009: Auditoría Humana del Código Generado por IA ("Man in the Loop")
+* **Contexto:** Mitigar alucinaciones, código redundante o de baja calidad producido por modelos LLM.
+* **Decisión:** Todo código o test generado por IA debe ser inspeccionado, compilado localmente (`mvn clean verify`) y aprobado por un miembro humano del equipo antes de ser fusionado.
+* **Consecuencias:** Garantía de calidad y ausencia de deuda técnica no supervisada en la rama principal.
+
+#### 📌 ADR-010: Stack Tecnológico y Unificación de Versiones
+* **Contexto:** Coexistencia de referencias entre versiones de Java en documentación y configuración.
+* **Decisión:** Unificar el entorno de desarrollo y ejecución en **Java 21 LTS**, respaldado por Maven, JUnit 5, GitHub Actions (CI) y Visual Paradigm para el modelado SysML/UML.
+* **Consecuencias:** Garantía de reproducibilidad de builds en cualquier entorno de desarrollo y en la integración continua.
+
+---
+
+## 🔓 2. Decisiones Abiertas
+
+Las siguientes decisiones se encuentran en evaluación y se ratificarán en las próximas reuniones de seguimiento:
+
+1. **Protocolo de comunicación cliente-servidor:** Elección definitiva entre REST/JSON o gRPC/Protobuf para el intercambio de datos entre clientes y backend.
+2. **Tecnología de persistencia de datos:** Definición del ORM / base de datos (H2 para pruebas/desarrollo rápido vs. PostgreSQL para producción).
+3. **Ratificación final de umbrales ISO 25010:** Ajuste del porcentaje mínimo de cobertura en JaCoCo ($\ge 70\%$) según avance la complejidad del dominio.
+
+---
+
+## 🏛️ 3. Modelo Arquitectónico MVC
+
+El sistema aplica el patrón **Modelo-Vista-Controlador (MVC)** sobre una arquitectura cliente-servidor multicapa desacoplada mediante interfaces:
+
+| Capa MVC | Módulos del Proyecto | Responsabilidad Principal |
 | :--- | :--- | :--- |
-| **Vista** | `cliente` (web, escritorio y móvil) | Interfaz de usuario y visor DICOM; no contiene lógica de negocio |
-| **Controlador** | Controladores del `servidor` | Reciben las peticiones del cliente, comprueban el rol y delegan en los servicios mediante los contratos |
-| **Modelo** | Módulos funcionales (`seguridad-integracion`, `informes-imagenes`, `catalogo-admin`, `citacion`, `prescripciones`, `portal-paciente`, `analitica-auditoria`) | Dominio, reglas de negocio, persistencia e integración con sistemas externos |
-| **Contratos** | `contratos` | Interfaces y DTO compartidos entre capas |
- 
-**Reglas de la arquitectura** (guardarraíles para los agentes de IA):
-- La vista nunca accede directamente al modelo; siempre pasa por el controlador.
-- Un módulo solo depende de `contratos`, nunca de la implementación de otro.
-- El Ingeniero diseña las interfaces; la IA implementa los contratos.
-- Cualquier cambio de arquitectura se registra como decisión (ADR) antes de implementarse.
- 
+| **Vista** | `cliente` (Web, Escritorio, Móvil) | Interfaz de usuario y visualización médica (visor DICOM). No contiene lógica de negocio. |
+| **Controlador** | Servicios REST / Controllers (`servidor`) | Recibe las peticiones de los clientes, valida autenticación/roles (CU-22, CU-18) y delega en el dominio. |
+| **Modelo** | Lógica de Dominio (`servidor`) | Entidades, reglas de negocio clínicas, persistencia e integración con sistemas externos (HCE, RIS/PACS). |
+| **Contratos** | Interfaces Java compartidas | Definen las firmas de los métodos y DTOs, aislando la vista y el controlador de la implementación. |
+
+### Reglas de Arquitectura (Guardarraíles del Proyecto)
+1. **Acceso estricto por capas:** La capa de presentación (Vista) nunca accede directamente al dominio de persistencia sin pasar por la capa de servicio/controlador.
+2. **Inversión de dependencias:** Un módulo solo depende de interfaces/contratos, nunca de implementaciones concretas de otros submódulos.
+3. **Diseño previo:** El desarrollador humano diseña las interfaces Java; el desarrollador/agente de IA implementa los métodos concretos.
+4. **Trazabilidad:** Cualquier modificación en la arquitectura debe registrarse como un nuevo ADR antes de su implementación en código.
