@@ -18,7 +18,7 @@
 | :--- | :--- | :--- | :--- |
 | Todo el equipo | **Cierre Documento Moodle:** Finalizar y unificar los últimos apartados del documento autocontenido (Word) para la entrega del Hito 1. | 13 Noviembre | #13 |
 | Todo el equipo | **Plan de Recuperación (PUD 6.5):** Redactar e integrar el punto 6.5 (Plan de recuperación) y reflejar el reajuste de fechas de It1 (semana del 09/11) e It2 (16/11 al 22/11). | 13 Noviembre | #10 |
-| Raúl Martínez, Silviu-Daniel Zamfir, Rubén Alamino | **Arranque Iteración 1 (It1):** Iniciar la implementación y pruebas de los casos de uso de seguridad y gestión de roles (`CU-18`, `CU-20`, `CU-22`). | Semana del 9 Nov | #21, #23 |
+| Todo el Equipo | **Arranque Iteración 1 (It1):** Iniciar la implementación y pruebas de los casos de uso de seguridad y gestión de roles (`CU-18`, `CU-20`, `CU-22`). | Semana del 9 Nov | #21, #23 |
 
 ## 📌 Seguimiento
 - Se deja constancia de la migración definitiva de las reuniones de seguimiento a **Microsoft Teams** y de la cancelación programada de la sesión del 15/11/2026 para priorizar la carga de trabajo de la It2.
