@@ -68,11 +68,11 @@ Versión `vMAYOR.MENOR.PARCHE`. Hasta `v1.0.0` los contratos cliente–servidor 
 
 | Release | Plan original | Plan de recuperación | Iteración | Contenido | Fecha real |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| v0.0.1 | 11/10 | - | It0 | Estructura Maven y documentación | Sin liberar |
-| v0.1.0 | 15/10 | 11/11 | It1 | Seguridad, roles e integración (contratos) | Sin liberar |
-| v0.2.0 | 20/10 | 13/11 | It2 | **Línea base de la arquitectura**: informes e imágenes DICOM | Sin liberar |
-| v0.3.0 | 22/10 | 16/11 | It3 | Catálogo, parámetros y pacientes | Sin liberar |
-| v0.4.0 | 27/10 | 18/11 | It4 | Citación, agendas y notificaciones | Sin liberar |
+| v0.0.1 | 11/10 | - | It0 | Estructura Maven y documentación | 11/10 |
+| v0.1.0 | 15/10 | 11/11 | It1 | Seguridad, roles e integración (contratos) | 11/11 |
+| v0.2.0 | 20/10 | 13/11 | It2 | **Línea base de la arquitectura**: informes e imágenes DICOM | 16/11 |
+| v0.3.0 | 22/10 | 16/11 | It3 | Catálogo, parámetros y pacientes | 17/11 |
+| v0.4.0 | 27/10 | 18/11 | It4 | Citación, agendas y notificaciones | 18/11 |
 | v0.5.0 | 30/10 | 20/11 | It5 | Solicitud y seguimiento de pruebas | Sin liberar |
 | v0.6.0 | 3/11 | 23/11 | It6 | Portal del paciente | Sin liberar |
 | v0.7.0 | 5/11 | 25/11 | It7 | Analítica y auditoría | Sin liberar |
