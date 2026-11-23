@@ -225,35 +225,43 @@ Dentro de cada iteración, las seis personas se reparten el trabajo en parejas. 
 
 El calendario de las secciones anteriores es la **línea base original**. Esta sección recoge el estado real a 8/11/2026 y el plan de recuperación.
 
-### 6.1 Estado real
-- **Hecho:** requisitos y casos de uso (CU-01 a CU-29), diagramas de requisitos y casos de uso del cliente y del servidor, planificación PUD, estructura Maven multimódulo (PR #3, 19/10), integración continua con GitHub Actions y registro de decisiones (ADR-001).
+### 6.1 Estado real (a 23/11/2026)
+- **Hecho:**
+  - It0: requisitos y casos de uso (CU-01 a CU-29), diagramas, planes de gestión, estructura Maven multimódulo (issue #3, PR #5), integración continua y registro de decisiones (ADR-001 a ADR-012).
+  - It1 (v0.1.0): CU-22, CU-18 y CU-20.
+  - It2 (v0.2.0, línea base): CU-09, CU-10 y CU-23.
+  - It3 (v0.3.0): CU-24, CU-17 y CU-12.
+  - It4 (v0.4.0): CU-02, CU-13, CU-14 y CU-15.
+  - En total, 13 de los 24 CU funcionales (≈ 59 % de las horas funcionales base), con cobertura JaCoCo configurada.
+- **En curso:** It5 (prescripciones, v0.5.0), con CU-06 (issue #64).
+- **Pendiente:** CU-07, CU-08 y CU-05 (It5); CU-01, CU-03 y CU-04 (It6); CU-19, CU-11, CU-16 y CU-21 (It7); e ItN.
+- **Horas reales imputadas:** 60
 
-- **No hecho:** ninguna iteración de construcción (It1 a It7) tiene código en el repositorio; no hay tags ni ramas `release/`. Solo existe el test de arranque del servidor.
-
-- **En curso:** desde el 9/11 se trabaja en It1 (CU-22, autenticación SSO). Todavía no hay código de ninguna iteración integrado en `develop`, ni tags ni ramas `release/`.
-
-- **Horas reales imputadas:** durante It0 no se llevó un registro de horas (no consta en el repositorio ni en la wiki). Las horas reales se reconstruirán a partir de los commits, los issues y las actas y se incorporarán a esta sección. A partir del 9/11 las horas reales se anotan en cada issue.
-
-### 6.2 Comparación con el plan
-| Hito del plan | Fechas plan | Estado real |
-| :--- | :--- | :--- |
-| It0 completa (v0.0.1) | 5/10 - 11/10 | Prolongada hasta noviembre (requisitos y diagramas); reunión de arranque el 18/10 |
-| It1 a It7 (v0.1.0 a v0.7.0) | 12/10 - 5/11 | Sin código en el repositorio |
-| ItN (v1.0.0-rc.1 y v1.0.0) | 5/11 - 19/11 | Sin iniciar |
+| Hito del plan | Fecha plan original | Fecha plan de recuperación | Estado real |
+| :--- | :--- | :--- | :--- |
+| It0 (v0.0.1) | 11/10 | — | Cerrada (prolongada hasta noviembre) |
+| It1 (v0.1.0) | 15/10 | 11/11 | ✅ Cerrada el 11/11 |
+| It2 (v0.2.0) | 20/10 | 13/11 | ✅ Cerrada el 16/11 |
+| It3 (v0.3.0) | 22/10 | 16/11 | ✅ Cerrada el 17/11 |
+| It4 (v0.4.0) | 27/10 | 18/11 | ✅ Cerrada el 18/11 |
+| It5 (v0.5.0) | 30/10 | 20/11 | 🔄 En curso, con retraso |
+| It6–It7 (v0.6.0–v0.7.0) | 3/11 – 5/11 | 23/11 – 25/11 | ⏳ Pendiente |
+| ItN (v1.0.0) | 19/11 | 3/12 | ⏳ Pendiente |
 
 ### 6.3 Causas
 - El equipo se coordinó tarde: la reunión de arranque fue el 18/10 (Acta 1), dos semanas después del inicio del calendario.
 - El trabajo hasta ahora se concentró en requisitos, diagramas y documentación, más costoso de lo estimado para un equipo sin experiencia previa en PUD, Maven y Git Flow, y no se ha empezado la construcción.
 - La planificación fijó las fechas desde el inicio sin contrastarlas con la dedicación real del equipo: las 10 h/semana por persona del supuesto 2 eran una hipótesis que no se había medido.
+- Tras el plan de recuperación del 9/11 el ritmo mejoró de forma clara: It1 a It4 se cerraron en unas dos semanas. It5 es la primera iteración que supera la fecha del plan de recuperación (20/11).
 
 ### 6.4 Impacto
-Quedan **340,5 h** del plan (It1 a It7: 227,5 h; ItN: 113 h), sin contar el documento de teoría ni las prácticas de pruebas y mantenimiento, que comparten equipo y la misma fecha final (15/12). Empezando el 9/11:
+A 23/11 quedan **205 h** del plan (It5: 38,5; It6: 21,5; It7: 32; ItN: 113), sin contar el documento de teoría ni las prácticas de pruebas y mantenimiento. Empezando el 23/11:
 
 | Dedicación por persona | Capacidad de equipo | Fin estimado |
 | :--- | :--- | :--- |
-| 10 h/semana (plan original) | 60 h/semana | ≈ 16/12 (**después de la entrega**) |
-| 15 h/semana | 90 h/semana | ≈ 3/12 |
-| 20 h/semana | 120 h/semana | ≈ 27/11 |
+| 10 h/semana | 60 h/semana | ≈ 18/12 (**después de la entrega**) |
+| 15 h/semana (vigente) | 90 h/semana | ≈ 8/12 |
+| 20 h/semana | 120 h/semana | ≈ 3/12 |
 
 *(Cálculo con la convención del supuesto 1: lunes a viernes, festivos recuperados en fin de semana.)*
 
@@ -276,3 +284,4 @@ Medidas adicionales:
 2. Mantener el orden por riesgo (It1 e It2 primero) y registrar las horas reales de cada issue para recalibrar.
 3. **Punto de control el 22/11:** si It1 a It4 no están cerradas, se reduce el alcance de It6 e It7 a una versión mínima documentada en acta.
 4. Crear un milestone y un issue con plantilla por iteración, y etiquetar cada release al cerrarla.
+5. **Punto de control del 22/11:** superado, porque It1 a It4 estaban cerradas. No se reduce el alcance de It6 e It7. Nuevo punto de control el 30/11: si It5 no está cerrada, se reduce el alcance de It6 e It7 a una versión mínima documentada en acta.
