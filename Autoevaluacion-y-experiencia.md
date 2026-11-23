@@ -28,7 +28,7 @@ En esta sección, los miembros del equipo 3C1.02 reflexionan de forma individual
 ### Javier Casasola
 **Rol:** Experto en GitHub y Git Flow
 
-> *(Pendiente de redacción por parte del Integrante del Equipo).*
+> > *"Durante estas primeras semanas del proyecto, centradas en las fases de Inicio y Elaboración del PUD, mi trabajo como Experto en GitHub y Git Flow se ha enfocado en preparar el entorno de trabajo colaborativo antes de empezar a programar. Junto a Álvaro Meléndez, me he encargado de configurar el tablero Kanban del proyecto y de definir cómo vamos a trabajar con Git Flow: una rama develop como base de integración, ramas por caso de uso enlazadas a sus issues, protección de ramas para que nada entre sin revisión y releases con versionado semántico al cierre de cada iteración. Mi principal reto ha sido adaptar el PUD a GitHub, haciendo que cada iteración planificada tuviera su reflejo en issues, ramas y versiones (de v0.1.0 a v1.0.0), de forma que el avance del proyecto se pueda seguir de un vistazo en el tablero. Considero que esta organización es clave para la fase de Construcción: cuando usemos la IA para generar código, la revisión obligatoria en las Pull Requests y la trazabilidad entre issue, rama y commit serán las que nos permitan auditar lo que produce y mantener el control humano sobre el proyecto."*
 
 ---
 
