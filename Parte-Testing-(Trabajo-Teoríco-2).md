@@ -18,9 +18,9 @@ Esta sección centraliza los repositorios independientes, el reparto rotativo po
 
 ### 👥 Conformación de Parejas (Paso 0)
 
-* **Pareja 1:** *(Pendiente de asignar)*
+* **Pareja 1:** **Rubén Alamino** y **Javier Casasola**
 * **Pareja 2:** **Raúl Martínez** y **Silviu-Daniel Zamfir**
-* **Pareja 3:** *(Pendiente de asignar)*
+* **Pareja 3:** **Álvaro Martínez** y **Álvaro Meléndez**
 
 ---
 
