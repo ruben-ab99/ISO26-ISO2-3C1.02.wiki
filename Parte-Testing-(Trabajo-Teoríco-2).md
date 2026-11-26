@@ -10,9 +10,9 @@ Esta sección centraliza los repositorios independientes, el reparto rotativo po
 
 | Problema | Dominio | Repositorio GitHub | Estado |
 | :--- | :--- | :--- | :--- |
-| **Problema 1** | 🅿️ Gestión de Aparcamiento | `ISO2-2026-Grupo3C1.02-Testing-P1` *(enlace pendiente)* | ⏳ Pendiente de creación |
-| **Problema 2** | 🎓 Becas Universitarias | [ISO2-2026-Grupo3C1.02-Testing-P2](https://github.com/RaulMartinez30/ISO2-2026-Grupo3C1.02-Testing-P2) | ✅ Creado |
-| **Problema 3** | 🌱 Domótica Agrícola (Riego) | `ISO2-2026-Grupo3C1.02-Testing-P3` *(enlace pendiente)* | ⏳ Pendiente de creación |
+| **Problema 1** | 🅿️ Gestión de Aparcamiento | [ISO2-2026-Grupo3C1.02-Testing-P1](https://github.com/jcasaasola/ISO2-2026-Grupo3c1.02-Testing-P1) | ✅ Creado · Paso 1 en `develop` |
+| **Problema 2** | 🎓 Becas Universitarias | [ISO2-2026-Grupo3C1.02-Testing-P2](https://github.com/RaulMartinez30/ISO2-2026-Grupo3C1.02-Testing-P2) | ✅ Creado · Paso 1 en `develop` |
+| **Problema 3** | 🌱 Domótica Agrícola (Riego) | [ISO2-2026-Grupo3C1.02-Testing-P3](https://github.com/xtreme330066/ISO2-2026-Grupo3C1-Testing-P3) | ✅ Creado · Paso 1 en `develop` |
 
 ---
 
@@ -39,6 +39,6 @@ Siguiendo el flujo de separación de responsabilidades entre desarrollo y prueba
 ### ✅ Checklist de Entrega y Control de Calidad
 
 * [ ] **Repositorios y permisos:** Los 3 repositorios creados con visibilidad privada y compartidos con todos los miembros del equipo y el profesor de prácticas.
-* [ ] **Paso 1 (Código Maven):** Implementación desacoplada (principios SOLID) subida a la rama `develop` de cada repositorio.
+* [x] **Paso 1 (Código Maven):** Implementación desacoplada (principios SOLID) subida a la rama `develop` de cada repositorio.
 * [ ] **Paso 2 (Ejercicio Teórico):** Documentos `ISO2-2026-Grupo3C1.02-Testing-P1.pdf`, `P2.pdf` y `P3.pdf` enlazados en la Wiki de cada proyecto y entregados en un único `.zip` en Campus Virtual por el coordinador.
 * [ ] **Paso 3 (Prácticas Laboratorio):** Casos de prueba implementados en `src/test` sobre la rama `hotfix`, alcanzando una cobertura **$\ge 80\%$** en JaCoCo y publicando los informes de Surefire y JaCoCo en la Wiki de cada repositorio.
