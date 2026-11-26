@@ -225,16 +225,18 @@ Dentro de cada iteración, las seis personas se reparten el trabajo en parejas. 
 
 El calendario de las secciones anteriores es la **línea base original**. Esta sección recoge el estado real a 8/11/2026 y el plan de recuperación.
 
-### 6.1 Estado real (a 23/11/2026)
+### 6.1 Estado real (a 26/11/2026)
 - **Hecho:**
   - It0: requisitos y casos de uso (CU-01 a CU-29), diagramas, planes de gestión, estructura Maven multimódulo (issue #3, PR #5), integración continua y registro de decisiones (ADR-001 a ADR-012).
   - It1 (v0.1.0): CU-22, CU-18 y CU-20.
   - It2 (v0.2.0, línea base): CU-09, CU-10 y CU-23.
   - It3 (v0.3.0): CU-24, CU-17 y CU-12.
   - It4 (v0.4.0): CU-02, CU-13, CU-14 y CU-15.
-  - En total, 13 de los 24 CU funcionales (≈ 59 % de las horas funcionales base), con cobertura JaCoCo configurada.
-- **En curso:** It5 (prescripciones, v0.5.0), con CU-06 (issue #64).
-- **Pendiente:** CU-07, CU-08 y CU-05 (It5); CU-01, CU-03 y CU-04 (It6); CU-19, CU-11, CU-16 y CU-21 (It7); e ItN.
+  - It5 (v0.5.0): CU-06, CU-07, CU-08 y CU-05.
+  - It6 (v0.6.0): CU-01, CU-03 y CU-04.
+  - En total, 20 de los 24 CU funcionales, con informes de Surefire, JaCoCo y site configurados en Maven.
+- **En curso:** It7 (analitica-auditoria, v0.7.0): CU-19, CU-11, CU-16 y CU-21 implementados y en revisión (issues #92–#95, PRs #96–#99).
+- **Pendiente:** cierre de It7 y release v0.7.0; ItN (v1.0.0-rc.1 el 30/11 y v1.0.0 el 3/12); parte de pruebas y mantenimiento (ET.02).
 - **Horas reales imputadas:** 60
 
 | Hito del plan | Fecha plan original | Fecha plan de recuperación | Estado real |
@@ -244,8 +246,9 @@ El calendario de las secciones anteriores es la **línea base original**. Esta s
 | It2 (v0.2.0) | 20/10 | 13/11 | ✅ Cerrada el 16/11 |
 | It3 (v0.3.0) | 22/10 | 16/11 | ✅ Cerrada el 17/11 |
 | It4 (v0.4.0) | 27/10 | 18/11 | ✅ Cerrada el 18/11 |
-| It5 (v0.5.0) | 30/10 | 20/11 | 🔄 En curso, con retraso |
-| It6–It7 (v0.6.0–v0.7.0) | 3/11 – 5/11 | 23/11 – 25/11 | ⏳ Pendiente |
+| It5 (v0.5.0) | 30/10 | 20/11 | ✅ Cerrada el 23/11 |
+| It6 (v0.6.0) | 3/11 | 23/11 | ✅ Cerrada el 24/11 |
+| It7 (v0.7.0) | 5/11 | 25/11 | 🔄 En revisión (PRs #96–#99) |
 | ItN (v1.0.0) | 19/11 | 3/12 | ⏳ Pendiente |
 
 ### 6.3 Causas
