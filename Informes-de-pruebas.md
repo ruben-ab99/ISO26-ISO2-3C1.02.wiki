@@ -23,14 +23,14 @@ Además, cada operación protegida se prueba con el **rol permitido** y con **un
 
 ## 2. Resumen de resultados
 
-| Módulo | Clases de prueba | Tests ejecutados | ✅ Pasan | ❌ Fallan | ⏸️ Omitidos | Cobertura de líneas | Cobertura de ramas |
+| Módulo | Clases de prueba | Tests ejecutados | ✅ Pasan | ❌ Fallan | ⏸️ Omitidos | Cobertura sentencias (`Instructions`) | Cobertura ramas (`Branches`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `servidor` | 26 | 838 | 836 | 0 | 2 | **97,2 %** | **91,1 %** |
-| `cliente` | 5 | 6 | 6 | 0 | 0 | 80,9 % | 60,5 % |
-| `contratos` | – | – | – | – | – | – (solo interfaces y DTO) | – |
-| **Total** | **31** | **844** | **842** | **0** | **2** | | |
+| `servidor` | 28 | 845 | 843 | 0 | 2 | **98 %** *(8.239 / 8.392)* | **90 %** *(1.361 / 1.502)* |
+| `cliente` | 6 | 8 | 8 | 0 | 0 | **15 %** *(687 / 4.348)* | **43 %** *(59 / 135)* |
+| `contratos` | – | 0 | – | – | – | *N/A (solo interfaces y DTO)* | *N/A* |
+| **Total** | **34** | **853** | **851** | **0** | **2** | **70 %** *(8.926 / 12.740)* | **87 %** *(1.420 / 1.637)* |
 
-> Los tests parametrizados cuentan una ejecución por cada valor. Los 2 omitidos son defectos encontrados por conjetura de errores y pendientes de corregir (ver §5).
+> Los tests parametrizados cuentan una ejecución por cada valor. Los 2 omitidos son defectos encontrados por conjetura de errores y pendientes de corregir (ver §5). En `cliente`, los 5 controladores probados alcanzan el **100 %** de cobertura de sentencias; la media global del módulo baja al **15 %** porque el paquete `es.uclm.esi.iso2.cliente.ui` (17 clases de vistas) se encuentra en desarrollo dentro de ItN.
 
 ---
 
@@ -105,13 +105,30 @@ Leyenda: **CE** = clases de equivalencia, **VL** = valores límite, **CdE** = co
 
 ---
 
-## 6. Pendiente en ItN (v1.0.0)
+## 6. Pruebas de calidad (ItN) y estado pendiente
 
-| CU | Estado | Pruebas previstas |
-| :--- | :--- | :--- |
-| CU-26 Continuidad del servicio (fiabilidad) | PR #112 en revisión | Fallo y recuperación: reintentos, circuito abierto a los 3 fallos, respaldo |
-| CU-27 Interoperar con sistemas hospitalarios (compatibilidad) | PR #114 en revisión | Simuladores PACS/RIS/SSO: CE, VL de versión (17–25) y latencia (0–2000 ms), CdE |
-| CU-28 Uso desde varias plataformas (portabilidad) | Sin empezar | Pruebas del cliente por plataforma |
-| Interfaz JavaFX (`cliente`) | Issue #110 | – |
+| CU | Clase de prueba | Tests | Resultado | Cobertura / Estado |
+| :--- | :--- | :---: | :---: | :--- |
+| **CU-26** Continuidad del servicio (fiabilidad) | `GestorFiabilidadServiceImplTest` + `FiabilidadSistemaControladorTest` | 4 + 2 | ✅ | **100 % / 87 %** (reintentos, circuito abierto a los 3 fallos y respaldo verificados) |
+| **CU-27** Interoperar con sistemas hospitalarios (compatibilidad) | `GestorCompatibilidadServiceImplTest` | 3 | ✅ | Simuladores PACS/RIS/SSO: CE, VL de versión (17–25) y latencia (0–2000 ms) |
+| **CU-28** Uso desde varias plataformas (portabilidad) | – | – | ⏳ Pendiente | Pruebas del cliente por plataforma |
+| Interfaz de usuario (`cliente.ui`) | Issue #110 | – | 🔄 En curso | Vistas de consola/interfaz en integración final |
 
-Esta página se actualizará con sus resultados al publicar la **v1.0.0-rc.1** y la **v1.0.0**.
+---
+
+## 7. Evolución histórica por iteración
+
+| Fecha | Iteración / Release | Tests totales | Fallos / Errores / Omitidos | Cobertura sentencias (`servidor`) | Cobertura ramas (`servidor`) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| 18/11/2026 | It4 (`v0.4.0`) | 69 | 0 / 0 / 0 | > 75 % | – |
+| 24/11/2026 | It6 (`v0.6.0`) | 787 | 0 / 0 / 2 | > 75 % | – |
+| 30/11/2026 | It7 + calidad (`v0.7.0` / `develop`) | **853** | **0 / 0 / 2** | **98 %** | **90 %** |
+| 03/12/2026 | ItN (`v1.0.0`) | *Pendiente* | – | – | – |
+
+---
+
+## 8. Capturas de los informes 
+
+<img width="761" height="83" alt="Captura de pantalla 2026-11-30 175707" src="https://github.com/user-attachments/assets/0399c9de-174b-4a51-a3ba-363dccf0e7c9" />
+
+<img width="825" height="194" alt="Captura de pantalla 2026-11-30 175741" src="https://github.com/user-attachments/assets/7e84ce26-a590-429c-8786-8a8e2919bbf2" />
