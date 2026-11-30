@@ -225,7 +225,7 @@ Dentro de cada iteración, las seis personas se reparten el trabajo en parejas. 
 
 El calendario de las secciones anteriores es la **línea base original**. Esta sección recoge el estado real a 8/11/2026 y el plan de recuperación.
 
-### 6.1 Estado real (a 26/11/2026)
+### 6.1 Estado real (a 30/11/2026)
 - **Hecho:**
   - It0: requisitos y casos de uso (CU-01 a CU-29), diagramas, planes de gestión, estructura Maven multimódulo (issue #3, PR #5), integración continua y registro de decisiones (ADR-001 a ADR-012).
   - It1 (v0.1.0): CU-22, CU-18 y CU-20.
@@ -234,9 +234,11 @@ El calendario de las secciones anteriores es la **línea base original**. Esta s
   - It4 (v0.4.0): CU-02, CU-13, CU-14 y CU-15.
   - It5 (v0.5.0): CU-06, CU-07, CU-08 y CU-05.
   - It6 (v0.6.0): CU-01, CU-03 y CU-04.
-  - En total, 20 de los 24 CU funcionales, con informes de Surefire, JaCoCo y site configurados en Maven.
-- **En curso:** It7 (analitica-auditoria, v0.7.0): CU-19, CU-11, CU-16 y CU-21 implementados y en revisión (issues #92–#95, PRs #96–#99).
-- **Pendiente:** cierre de It7 y release v0.7.0; ItN (v1.0.0-rc.1 el 30/11 y v1.0.0 el 3/12); parte de pruebas y mantenimiento (ET.02).
+  - It7 (v0.7.0, 28/11): CU-19 (con las pruebas de seguridad de CU-25), CU-11, CU-16 y CU-21 (PRs #98, #99, #101 y #103).
+  - ItN: controladores del módulo `cliente` y paso de todos los módulos a `1.0.0-SNAPSHOT` (issue #108, PR #109).
+  - En total, los 24 CU funcionales, con informes de Surefire, JaCoCo y site configurados en Maven (resultados en [Informes de pruebas](Informes-de-pruebas)): 844 tests, 0 fallos, 97,2 % de cobertura de líneas en `servidor`.
+- **En curso:** ItN (integración y despliegue): CU-26 fiabilidad (issue #111, PR #112) y CU-27 compatibilidad (issue #113, PR #114) en revisión; interfaz gráfica JavaFX del cliente (issue #110).
+- **Pendiente:** CU-28 portabilidad; releases v1.0.0-rc.1 y v1.0.0 con su rama `release/x.y.z` y el pom padre sin `-SNAPSHOT`; manual de usuario; parte de pruebas y mantenimiento (ET.02, entrega el 15/12).
 - **Horas reales imputadas:** 60
 
 | Hito del plan | Fecha plan original | Fecha plan de recuperación | Estado real |
@@ -248,8 +250,8 @@ El calendario de las secciones anteriores es la **línea base original**. Esta s
 | It4 (v0.4.0) | 27/10 | 18/11 | ✅ Cerrada el 18/11 |
 | It5 (v0.5.0) | 30/10 | 20/11 | ✅ Cerrada el 23/11 |
 | It6 (v0.6.0) | 3/11 | 23/11 | ✅ Cerrada el 24/11 |
-| It7 (v0.7.0) | 5/11 | 25/11 | 🔄 En revisión (PRs #96–#99) |
-| ItN (v1.0.0) | 19/11 | 3/12 | ⏳ Pendiente |
+| It7 (v0.7.0) | 5/11 | 25/11 | ✅ Cerrada el 28/11 |
+| ItN (v1.0.0) | 19/11 | 3/12 | 🔄 En curso (CU-26 y CU-27 en revisión) |
 
 ### 6.3 Causas
 - El equipo se coordinó tarde: la reunión de arranque fue el 18/10 (Acta 1), dos semanas después del inicio del calendario.
@@ -289,3 +291,4 @@ Medidas adicionales:
 4. Crear un milestone y un issue con plantilla por iteración, y etiquetar cada release al cerrarla.
 5. **Punto de control del 22/11:** superado, porque It1 a It4 estaban cerradas. No se reduce el alcance de It6 e It7. 
 6. **Punto de control el 30/11: si It5 no está cerrada, se reduce el alcance de It6 e It7 a una versión mínima documentada en acta.
+7. **Punto de control del 30/11:** superado, porque It5 se cerró el 23/11 (y también It6 e It7). No se reduce el alcance.
