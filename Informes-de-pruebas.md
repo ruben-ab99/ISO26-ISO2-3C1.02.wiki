@@ -2,7 +2,7 @@
 
 Esta página recoge **cómo se diseñan las pruebas** del sistema y **qué resultados dan** en cada caso de uso. Se actualiza al cerrar cada iteración y antes de cada release.
 
-- **Última ejecución:** 30/11/2026, rama `develop` (commit `f19d2c5`, versión `1.0.0-SNAPSHOT`), JDK 21 y Maven 3.
+- **Última ejecución:** 30/11/2026, rama `develop` (commit `137da3c`, versión `1.0.0-SNAPSHOT`), JDK 21 y Maven 3.
 - **Comando:** `mvn clean verify` (JUnit 5 + Surefire + JaCoCo). El informe HTML completo se genera con `mvn site` en `target/site/` de cada módulo.
 
 ---
@@ -75,6 +75,8 @@ Leyenda: **CE** = clases de equivalencia, **VL** = valores límite, **CdE** = co
 | `MedicoClinicoControlador` | `MedicoClinicoControladorTest` | 1 | ✅ | 100 % / 67 % |
 | `PortalPacienteServiciosControlador` | `PortalPacienteServiciosControladorTest` | 1 | ✅ | 100 % / 64 % |
 | `PortalPacienteCitasControlador` | – | 0 | ⚠️ | **0 % / 0 %** |
+| `FiabilidadSistemaControlador` (CU-26) | `FiabilidadSistemaControladorTest` | 2 | ✅ | 100 % / 88 % |
+| `CompatibilidadSimuladoresControlador` (CU-27) | `CompatibilidadSimuladoresControladorTest` (vacío) | 0 | ⚠️ | **0 % / 0 %** |
 
 ---
 
@@ -91,6 +93,8 @@ Leyenda: **CE** = clases de equivalencia, **VL** = valores límite, **CdE** = co
 | CU-14 | Inicio / fin de la agenda | inicio < fin | rango = duración del hueco | inicio = fin |
 | CU-17 | Duración estimada de una prueba (min) | ≥ 1 | 1 | 0 |
 | CU-03, CU-16, CU-21 | Periodo de fechas | inicio ≤ fin | extremos incluidos; inicio = fin | fin anterior al inicio |
+| CU-27 | Versión del cliente | 17 – 25 | 17, 25 | 16, 26 |
+| CU-27 | Latencia del simulador (ms) | 0 – 2000 | 0, 2000 | 2001 |
 
 ---
 
@@ -102,6 +106,7 @@ Leyenda: **CE** = clases de equivalencia, **VL** = valores límite, **CdE** = co
 | 2 | CdE · CU-18 | Un ADMINISTRADOR no tiene acceso a las operaciones de ADMISION. Test `tieneAccesoAdministradorSobreAdmision` marcado `@Disabled`. | ⏳ Pendiente de issue |
 | 3 | Cobertura · `cliente` | El archivo `PortalPacienteCitasControladorTest.java` contiene la clase `PortalPacienteServiciosControladorTest`, así que `PortalPacienteCitasControlador` no tiene ningún test (0 %). | ⏳ Pendiente |
 | 4 | Cobertura · CU-11 / CU-19 | Cobertura de ramas del 71 % en `EstadisticasSolicitudesServiceImpl` y `GestorAuditoriaServiceImpl`, por debajo del resto del servidor. | ⏳ Pendiente |
+| 5 | Cobertura · CU-27 `cliente` | El archivo `CompatibilidadSimuladoresControladorTest.java` está vacío (0 bytes), así que `CompatibilidadSimuladoresControlador` no tiene ningún test (0 %). | ⏳ Pendiente |
 
 ---
 
