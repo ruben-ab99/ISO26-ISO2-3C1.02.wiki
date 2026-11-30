@@ -31,7 +31,7 @@
 | **Álvaro Martínez** | **Actas y PUD:** redactar las actas de seguimiento de It1 a It7, enlazarlas desde sus issues y actualizar el estado real del PUD (§6.1). | Próxima reunión | — |
 
 ## 📌 Seguimiento (30/11/2026)
-- El 30/11 se fusionó el PR #109. Los PR #112 y #114 siguen abiertos y los tiene que revisar alguien distinto del autor.
+- El 30/11 se fusionaron los PR #109 (controladores de `cliente`), #115 (interfaz JavaFX), #112 (CU-26) y #114 (CU-27), todos con la aprobación de Silviu. `develop` compila y pasa 853 tests sin fallos ([Informes de pruebas](Informes-de-pruebas)).
 - Quedan sin issue las demás tareas de ItN: CU-28 (portabilidad), pruebas de integración y de sistema, manual de usuario y despliegue.
 - Los tres repositorios de testing siguen siendo públicos y todavía no tienen rama `hotfix`.
 - Próxima reunión: domingo 06/12/2026 a las 13:00 en Microsoft Teams.

@@ -235,10 +235,10 @@ El calendario de las secciones anteriores es la **línea base original**. Esta s
   - It5 (v0.5.0): CU-06, CU-07, CU-08 y CU-05.
   - It6 (v0.6.0): CU-01, CU-03 y CU-04.
   - It7 (v0.7.0, 28/11): CU-19 (con las pruebas de seguridad de CU-25), CU-11, CU-16 y CU-21 (PRs #98, #99, #101 y #103).
-  - ItN: controladores del módulo `cliente` y paso de todos los módulos a `1.0.0-SNAPSHOT` (issue #108, PR #109).
-  - En total, los 24 CU funcionales, con informes de Surefire, JaCoCo y site configurados en Maven (resultados en [Informes de pruebas](Informes-de-pruebas)): 844 tests, 0 fallos, 97,2 % de cobertura de líneas en `servidor`.
-- **En curso:** ItN (integración y despliegue): CU-26 fiabilidad (issue #111, PR #112) y CU-27 compatibilidad (issue #113, PR #114) en revisión; interfaz gráfica JavaFX del cliente (issue #110).
-- **Pendiente:** CU-28 portabilidad; releases v1.0.0-rc.1 y v1.0.0 con su rama `release/x.y.z` y el pom padre sin `-SNAPSHOT`; manual de usuario; parte de pruebas y mantenimiento (ET.02, entrega el 15/12).
+  - ItN (30/11): controladores del módulo `cliente` y paso de todos los módulos a `1.0.0-SNAPSHOT` (issue #108, PR #109), primera versión de la interfaz gráfica JavaFX del cliente (issue #110, PR #115), CU-26 fiabilidad (issue #111, PR #112) y CU-27 compatibilidad (issue #113, PR #114).
+  - En total, los 24 CU funcionales, con informes de Surefire, JaCoCo y site configurados en Maven (resultados en [Informes de pruebas](Informes-de-pruebas)): 853 tests (845 en `servidor` y 8 en `cliente`), 0 fallos, 97,4 % de cobertura de líneas en `servidor`.
+- **En curso:** ItN (integración y despliegue), incluida la integración final de la interfaz de usuario del cliente.
+- **Pendiente:** CU-28 portabilidad; pruebas de integración y de sistema; empaquetado y despliegue; manual de usuario; releases v1.0.0-rc.1 (prevista el 30/11) y v1.0.0 con su rama `release/x.y.z` y el pom padre sin `-SNAPSHOT`; parte de pruebas y mantenimiento (ET.02, entrega el 15/12).
 - **Horas reales imputadas:** 60
 
 | Hito del plan | Fecha plan original | Fecha plan de recuperación | Estado real |
@@ -251,7 +251,7 @@ El calendario de las secciones anteriores es la **línea base original**. Esta s
 | It5 (v0.5.0) | 30/10 | 20/11 | ✅ Cerrada el 23/11 |
 | It6 (v0.6.0) | 3/11 | 23/11 | ✅ Cerrada el 24/11 |
 | It7 (v0.7.0) | 5/11 | 25/11 | ✅ Cerrada el 28/11 |
-| ItN (v1.0.0) | 19/11 | 3/12 | 🔄 En curso (CU-26 y CU-27 en revisión) |
+| ItN (v1.0.0) | 19/11 | 3/12 | 🔄 En curso (CU-26, CU-27 y la interfaz JavaFX fusionados el 30/11; faltan CU-28, integración, despliegue, manual y releases) |
 
 ### 6.3 Causas
 - El equipo se coordinó tarde: la reunión de arranque fue el 18/10 (Acta 1), dos semanas después del inicio del calendario.
