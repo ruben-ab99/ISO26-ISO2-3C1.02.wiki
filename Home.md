@@ -52,4 +52,4 @@ En esta wiki se documenta el ciclo de vida completo del sistema de gestión de p
 
 ## 🧪 SEGUNDA PARTE: PRUEBAS Y MANTENIMIENTO (ET.02)
 
-* **[Parte Testing](Parte-Testing):** Repositorios independientes (`P1`, `P2`, `P3`), reparto rotativo por parejas y checklist de entrega de pruebas unitarias e informes JaCoCo.
+* **[Parte Testing](Parte-Testing-(Trabajo-Teoríco-2)):** Repositorios independientes (`P1`, `P2`, `P3`), reparto rotativo por parejas y checklist de entrega de pruebas unitarias e informes JaCoCo.

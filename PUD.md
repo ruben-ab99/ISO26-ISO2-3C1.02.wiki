@@ -290,5 +290,5 @@ Medidas adicionales:
 3. **Punto de control el 22/11:** si It1 a It4 no están cerradas, se reduce el alcance de It6 e It7 a una versión mínima documentada en acta.
 4. Crear un milestone y un issue con plantilla por iteración, y etiquetar cada release al cerrarla.
 5. **Punto de control del 22/11:** superado, porque It1 a It4 estaban cerradas. No se reduce el alcance de It6 e It7. 
-6. **Punto de control el 30/11: si It5 no está cerrada, se reduce el alcance de It6 e It7 a una versión mínima documentada en acta.
+6. **Punto de control el 30/11:** si It5 no está cerrada, se reduce el alcance de It6 e It7 a una versión mínima documentada en acta.
 7. **Punto de control del 30/11:** superado, porque It5 se cerró el 23/11 (y también It6 e It7). No se reduce el alcance.
