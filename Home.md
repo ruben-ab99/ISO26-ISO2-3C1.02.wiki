@@ -26,24 +26,30 @@
 
 ## 🚀 INTRODUCCIÓN
 
-En esta wiki documentaremos todo el ciclo de vida del desarrollo para el nuevo sistema de gestión de pruebas radiológicas e imagen médica del **SESCAM**. 
-
-El proyecto se desarrolla simulando un entorno profesional real, aplicando el **Proceso Unificado de Desarrollo (PUD)**. Nuestro enfoque es iterativo e incremental, dirigido por casos de uso y centrado en una arquitectura robusta, apoyándonos en herramientas de IA para optimizar la ingeniería del software.
+En esta wiki se documenta el ciclo de vida completo del sistema de gestión de pruebas radiológicas e imagen médica del **SESCAM**, desarrollado aplicando el **Proceso Unificado de Desarrollo (PUD)** (iterativo e incremental, dirigido por casos de uso y centrado en la arquitectura) con apoyo de agentes de IA bajo supervisión humana.
 
 ---
 
-## 📂 DOCUMENTACIÓN DEL PROYECTO
+## 📂 DOCUMENTACIÓN TÉCNICA DEL PROYECTO
 
 | 📝 Ingeniería de Requisitos | 🗓️ Planificación PUD | 🏗️ Arquitectura y Diseño |
 | :---: | :---: | :---: |
-| **[[Requisitos y casos de uso]]** | **[[PUD]]** | **[[Decisiones]]** |
-| *Catálogo de pruebas médicas y CDU* | *Costes, iteraciones y releases* | *DECISIONS.md y modelo MVC* |
+| **[Requisitos y casos de uso](Requisitos-y-casos-de-uso)** | **[PUD](PUD)** | **[Decisiones](Decisiones)** |
+| *Catálogo funcional (CU-01–24), calidad ISO 25010 (CU-25–29) y diagramas* | *Estimación, iteraciones, releases y plan de recuperación* | *Registro de ADRs y arquitectura MVC* |
 
 ---
 
-## 👥 GESTIÓN Y SEGUIMIENTO
+## 👥 GESTIÓN, CALIDAD Y SEGUIMIENTO
 
-| 📋 Control de Reuniones | 🧠 Calidad y Cierre | 🧑‍💻 Estructura Humana |
+| 📋 Control y Seguimiento | 🧠 Calidad y Pruebas | 🧑‍💻 Equipo y Experiencia |
 | :---: | :---: | :---: |
-| [Actas de reuniones](Actas-de-reuniones) | [Planes de Gestión](Planes-de-Gestión)<br><br>[Autoevaluación y experiencia](Autoevaluacion-y-experiencia) | [Equipo Y Roles](Equipo-Y-Roles) |
-| *Acuerdos, issues y trazabilidad* | *Normativas de calidad y lecciones aprendidas* | *Reparto de responsabilidades* |
+| **[Actas de reuniones](Actas-de-reuniones)** | **[Planes de Gestión](Planes-de-Gestión)** | **[Equipo Y Roles](Equipo-Y-Roles)** |
+| *Acuerdos semanales y trazabilidad* | *Configuración (Git Flow) y Calidad (ISO 25010)* | *Reparto de responsabilidades* |
+| **[Tablero Kanban (GitHub Projects)](https://github.com/users/ruben-ab99/projects/3)** | **[Informes de pruebas](Informes-de-pruebas)** | **[Autoevaluación y experiencia](Autoevaluacion-y-experiencia)** |
+| *Estado en tiempo real de issues y PRs* | *Resultados de Surefire y cobertura JaCoCo* | *Reflexión individual del equipo* |
+
+---
+
+## 🧪 SEGUNDA PARTE: PRUEBAS Y MANTENIMIENTO (ET.02)
+
+* **[Parte Testing](Parte-Testing):** Repositorios independientes (`P1`, `P2`, `P3`), reparto rotativo por parejas y checklist de entrega de pruebas unitarias e informes JaCoCo.
