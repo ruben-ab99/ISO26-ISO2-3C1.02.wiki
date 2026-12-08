@@ -58,3 +58,4 @@ En esta wiki se documenta el ciclo de vida completo del sistema de gestión de p
 
 ## 📚 TRABAJO TE‰ORICO 2
 
+[ISOFT2-2026-Grupo3C102-Testing.zip](https://github.com/ruben-ab99/ISO26-ISO2-3C1.02/releases/tag/v0.8.0#:~:text=ISOFT2%2D2026%2DGrupo3C102%2DTesting.zip)
