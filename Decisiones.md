@@ -26,9 +26,13 @@ Esta página resume el registro de decisiones de arquitectura del proyecto (unif
 | **ADR-014** | Ordenación por prioridad clínica + FIFO e integración por interfaz en listas de espera (CU-15) | Aprobado | Issue #58 · CU-15 · ADR-002 · ADR-012 |
 | **ADR-015** | Automatización de métricas de cobertura de código con JaCoCo en Maven | Aprobado | Issue #55 · ADR-008 · Plan de Calidad (CU-29) |
 | **ADR-016** | Generación periódica de citas y cancelación en cascada en seguimientos clínicos (CU-07) | Aprobado | Issue #71 · CU-07 · ADR-002 · ADR-012 |
-| **ADR-017** | Consultas de solo lectura como métodos `default` en contratos de otros dominios (CU-11, CU-16) | Propuesto | CU-11 · CU-16 · ADR-002 · ADR-012 |
-| **ADR-018** | Criterios de cálculo de las métricas de analítica (CU-11, CU-16, CU-21) | Propuesto | CU-11 · CU-16 · CU-21 · ADR-017 |
-| **ADR-023** | Interfaz gráfica de escritorio en JavaFX 21 para el módulo cliente | Aprobado | Issue #110 · Módulo `cliente` |
+| **ADR-017** | Consultas de solo lectura como métodos `default` en contratos de otros dominios (CU-11, CU-16) | Aprobado | PR #98 · CU-11 · CU-16 · ADR-002 · ADR-012 |
+| **ADR-018** | Criterios de cálculo de las métricas de analítica (CU-11, CU-16, CU-21) | Aprobado | PR #98 · PR #99 · CU-11 · CU-16 · CU-21 · ADR-017 |
+| **ADR-019** | Controladores desacoplados por perfil en `cliente` y salto a `1.0.0-SNAPSHOT` | Aprobado | PR #109 · Módulo `cliente` |
+| **ADR-020** | Monitorización de componentes y recuperación ante fallos en memoria (CU-26) | Aprobado | Issue #111 · PR #112 · CU-26 |
+| **ADR-021** | Validación de interoperabilidad mediante simuladores externos (CU-27) | Aprobado | Issue #113 · PR #114 · CU-27 |
+| **ADR-022** | Verificación de portabilidad multiplataforma y matriz de CI en GitHub Actions (CU-28) | Aprobado | Issue #116 · PR #117 · CU-28 |
+| **ADR-023** | Interfaz gráfica de escritorio en JavaFX 21 para el módulo `cliente` | Aprobado | PR #115 · Módulo `cliente` |
 
 ---
 
@@ -109,7 +113,7 @@ Esta página resume el registro de decisiones de arquitectura del proyecto (unif
 #### 📌 ADR-013: Discretización de agendas médicas en tramos horarios con bloqueo lógico (CU-14)
 * **Iteración / Fecha:** It4 · 17/11/2026
 * **Contexto:** En CU-14 es necesario configurar la disponibilidad diaria de los médicos y permitir el bloqueo de franjas horarias por incidencias o sesiones clínicas sin perder trazabilidad ni permitir reservas sobre agendas cerradas.
-* **Decisión:** Modelar cada jornada en `AgendaDiariaDTO` como una lista ordenada de tramos discretos (`TramoHorarioDTO`) generados según la duración configurada por hueco, aplicando bloqueo lógico (`disponible = false` con `motivoBloqueo`) y cierre de agenda (`abierta = false`).
+* **Decisión:** Modelar cada jornada en `AgendaDiariaDTO` como una lista ordenada de tramos discretos (`TramoHorarioDTO`) generados automáticamente según la duración configurada por hueco, aplicando bloqueo lógico (`disponible = false` con `motivoBloqueo`) y cierre de agenda (`abierta = false`).
 * **Consecuencias:** Simplifica la detección de solapamientos y conserva el motivo de auditoría de cada bloqueo; la duración de huecos queda fijada en la apertura diaria.
 
 #### 📌 ADR-014: Ordenación por prioridad clínica + FIFO e integración por interfaz en listas de espera (CU-15)
@@ -142,11 +146,35 @@ Esta página resume el registro de decisiones de arquitectura del proyecto (unif
 * **Decisión:** Estandarizar el redondeo a 2 decimales (`0.0` si no hay datos), medición en días naturales mediante `LocalDate` y `Clock` inyectado, asignación secuencial de citas para espera en CU-11, adherencia al 100% sin revisiones vencidas, cálculo de ocupación sobre tramos no disponibles en CU-16, exportación CSV con `;` (`seccion;clave;valor`) en CU-21 y propagación solo de `SecurityException` ante fallos de colaboradores.
 * **Consecuencias:** Resultados deterministas y verificables en tests mediante reloj controlado, requiriendo interpretar los ceros junto a sus contadores asociados.
 
+#### 📌 ADR-019: Controladores desacoplados por perfil en `cliente` y salto a `1.0.0-SNAPSHOT`
+* **Iteración / Fecha:** ItN · 30/11/2026
+* **Contexto:** Al iniciar la iteración de transición hacia la release candidata (`1.0.0-SNAPSHOT`), el módulo `cliente` requería una capa de controladores que orquestara los flujos de cada actor sin acoplar la interfaz visual directamente a las implementaciones del `servidor`.
+* **Decisión:** Actualizar las versiones de los POM (`pom.xml`, `contratos`, `servidor`, `cliente`) a `1.0.0-SNAPSHOT` y estructurar el cliente en cuatro controladores separados por rol (`PortalPacienteServiciosControlador`, `MedicoClinicoControlador`, `AdmisionCitasControlador` y `AdminSistemaControlador`) validados mediante pruebas unitarias.
+* **Consecuencias:** Aísla la capa de presentación de la lógica de negocio, facilita las pruebas automatizadas por perfil y sirve de base directa para conectar la interfaz JavaFX 21 (ADR-023).
+
+#### 📌 ADR-020: Monitorización de componentes y recuperación ante fallos en memoria (CU-26)
+* **Iteración / Fecha:** ItN · 30/11/2026
+* **Contexto:** El requisito no funcional CU-26 (Fiabilidad, peso 25% en ISO 25010) exige comprobar que el sistema detecta fallos en sus componentes críticos y puede recuperarlos de forma controlada sin comprometer la disponibilidad operativa.
+* **Decisión:** Definir el contrato `IGestorFiabilidadService` y el DTO `EstadoComponenteDTO` en `contratos`, implementar la gestión de estados, simulación de caídas y recuperación en `GestorFiabilidadServiceImpl` (`servidor`) y exponer dichas operaciones mediante `FiabilidadSistemaControlador` (`cliente`).
+* **Consecuencias:** Permite verificar escenarios de fallo y recuperación de forma automatizada (`GestorFiabilidadServiceImplTest` y `FiabilidadSistemaControladorTest`) manteniendo el desacoplamiento por interfaces (ADR-002).
+
+#### 📌 ADR-021: Validación de interoperabilidad mediante simuladores externos (CU-27)
+* **Iteración / Fecha:** ItN · 30/11/2026
+* **Contexto:** El sistema SESCAM debe asegurar interoperabilidad con estándares y sistemas clínicos externos (DICOM, HL7, HCE/RIS-PACS) según CU-27 (Compatibilidad, peso 20% en ISO 25010), sin depender de infraestructura hospitalaria real durante las pruebas.
+* **Decisión:** Formalizar el contrato `IGestorCompatibilidadService` y `ResultadoCompatibilidadDTO` en `contratos`, implementar la verificación contra simuladores en `GestorCompatibilidadServiceImpl` (`servidor`) y conectar su flujo a través de `CompatibilidadSimuladoresControlador` (`cliente`).
+* **Consecuencias:** Garantiza pruebas deterministas y reproducibles de intercambio clínico en cada build sin dependencias externas en ejecución.
+
+#### 📌 ADR-022: Verificación de portabilidad multiplataforma y matriz de CI en GitHub Actions (CU-28)
+* **Iteración / Fecha:** ItN · 30/11/2026
+* **Contexto:** El caso de uso de calidad CU-28 (Portabilidad, peso 10% en ISO 25010) requiere asegurar que la compilación y ejecución funcionan sin incidencias entre distintos sistemas operativos (Windows, Linux, macOS).
+* **Decisión:** Definir el enumerado `Plataforma`, el DTO `ResultadoPortabilidadDTO` y el contrato `IGestorPortabilidadService` en `contratos`, implementar la verificación de entorno en `GestorPortabilidadServiceImpl` (`servidor`) y `PortabilidadControlador` (`cliente`), y ampliar `.github/workflows/maven.yml` para ejecutar pruebas multiplataforma en CI.
+* **Consecuencias:** Evita dependencias ocultas de rutas, codificaciones o librerías ligadas a un único sistema operativo y valida automáticamente la portabilidad en cada Pull Request.
+
 #### 📌 ADR-023: Interfaz gráfica de escritorio en JavaFX 21 para el módulo cliente
 * **Iteración / Fecha:** ItN · 30/11/2026
-* **Contexto:** El módulo `cliente` requiere una interfaz gráfica ejecutable para los flujos de Paciente, Médico, Admisión y Administrador sobre los controladores desacoplados, sin acoplar `cliente` con `servidor` (CU-29) ni romper la ejecución *headless* en GitHub Actions.
+* **Contexto:** El módulo `cliente` requiere una interfaz gráfica ejecutable que permita operar los flujos de Paciente, Médico, Admisión y Administrador sobre los controladores desacoplados, sin acoplar `cliente` con `servidor` (CU-29) ni romper la ejecución *headless* de pruebas en GitHub Actions.
 * **Decisión:** Adoptar **JavaFX 21** (`org.openjfx:javafx-controls` y `javafx-maven-plugin`) en `cliente/pom.xml` con punto de entrada `es.uclm.esi.iso2.cliente.ui.SescamJavaFxApp`, excluyendo el paquete visual `**/ui/**` de la cobertura de JaCoCo para centrar la métrica en los controladores.
-* **Consecuencias:** Interfaz de escritorio moderna con pestañas por perfil conectada a los contratos del sistema, ejecutable mediante `mvn -pl cliente javafx:run`.
+* **Consecuencias:** Proporciona una interfaz de escritorio moderna con pestañas por perfil conectada directamente a los contratos e interfaces del sistema, ejecutable con `mvn -pl cliente javafx:run`.
 
 ---
 
@@ -166,12 +194,12 @@ El sistema aplica el patrón **Modelo-Vista-Controlador (MVC)** sobre una arquit
 | Capa MVC | Módulos del Proyecto | Responsabilidad Principal |
 | :--- | :--- | :--- |
 | **Vista** | `cliente` (Escritorio JavaFX 21) | Interfaz gráfica de usuario por perfiles y visualización médica (visor DICOM). No contiene lógica de negocio. |
-| **Controlador** | Servicios REST / Controllers (`servidor`) | Recibe las peticiones de los clientes, valida autenticación/roles (CU-22, CU-18) y delega en el dominio. |
-| **Modelo** | Lógica de Dominio (`servidor`) | Entidades, reglas de negocio clínicas, persistencia e integración con sistemas externos (HCE, RIS/PACS). |
-| **Contratos** | Interfaces Java compartidas | Definen las firmas de los métodos y DTOs, aislando la vista y el controlador de la implementación. |
+| **Controlador** | Controladores de `cliente` y Servicios (`servidor`) | Orquestan los flujos por actor (`PortalPaciente`, `Medico`, `Admision`, `Admin`), validan autenticación/roles (CU-22, CU-18) y delegan en el dominio. |
+| **Modelo** | Lógica de Dominio (`servidor`) | Entidades, reglas de negocio clínicas, fiabilidad/portabilidad, persistencia e integración simulada con sistemas externos (HCE, RIS/PACS). |
+| **Contratos** | Interfaces Java compartidas (`contratos`) | Definen las firmas de los métodos y DTOs, aislando la vista y los controladores de la implementación concreta. |
 
 ### Reglas de Arquitectura (Guardarraíles del Proyecto)
-1. **Acceso estricto por capas:** La capa de presentación (Vista) nunca accede directamente al dominio de persistencia sin pasar por la capa de servicio/controlador.
+1. **Acceso estricto por capas:** La capa de presentación (Vista) nunca accede directamente al dominio de persistencia sin pasar por la capa de controladores/servicios.
 2. **Inversión de dependencias:** Un módulo solo depende de interfaces/contratos, nunca de implementaciones concretas de otros submódulos.
 3. **Diseño previo:** El desarrollador humano diseña las interfaces Java; el desarrollador/agente de IA implementa los métodos concretos.
 4. **Trazabilidad:** Cualquier modificación en la arquitectura debe registrarse como un nuevo ADR antes de su implementación en código.
