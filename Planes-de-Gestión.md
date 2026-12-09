@@ -76,8 +76,8 @@ Versión `vMAYOR.MENOR.PARCHE`. Hasta `v1.0.0` los contratos cliente–servidor 
 | v0.5.0 | 30/10 | 20/11 | It5 | Solicitud y seguimiento de pruebas | 23/11 |
 | v0.6.0 | 3/11 | 23/11 | It6 | Portal del paciente | 24/11 |
 | v0.7.0 | 5/11 | 25/11 | It7 | Analítica y auditoría | 28/11 |
-| v1.0.0-rc.1 | 13/11 | 30/11 | ItN | Sistema integrado y probado | Sin liberar |
-| v1.0.0 | 19/11 | 3/12 | ItN | Entrega del producto | Sin liberar |
+| v1.0.0-rc.1 | 13/11 | 30/11 | ItN | Sistema integrado y probado | 09/12 |
+| v1.0.0 | 19/11 | 3/12 | ItN | Entrega del producto | 09/12 |
 
 **Versión de cada componente.** Cada módulo nace en `0.1.0` en su iteración. Sube MENOR si cambia su contrato antes de `1.0.0` y PARCHE si solo se corrige. En ItN todos pasan a `1.0.0`. 
 
