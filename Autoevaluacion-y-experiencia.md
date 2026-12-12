@@ -14,7 +14,7 @@ En esta sección, los miembros del equipo 3C1.02 reflexionan de forma individual
 ### Rubén Alamino
 **Rol:** Coordinador y Responsable de Wiki
 
-> *(Pendiente de redacción por parte del Integrante del Equipo).*
+> "Como coordinador y responsable de la wiki, mi trabajo se ha centrado en coordinar al grupo y las entregas, y con la ayuda de Raúl poner a punto la wiki para que se vea lo mejor y más completa posible. A parte de dichas responsabilidades, como todos mis compañeros, he hecho un poco de todo, como la definición del PUD o generación de código con ayuda de IA apoyándonos en prompts proporcionados por los profesores o desarrollados por nosotros mismos."
 
 ---
 
