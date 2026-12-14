@@ -65,7 +65,7 @@ Siguiendo el enfoque *quality by design* y el modelo de calidad ISO 25010, los r
 
 | ID | Caso de Uso de Calidad | Característica ISO 25010 | Peso | Criterio medible | Verificación |
 | --------- | ---------------------------------------------- | ------------------------ | ---- | ---------------- | ------------ |
-| **CU-25** | Proteger el acceso a datos clínicos | Seguridad | 30 % | 0 accesos sin autenticación y rol; 100 % de accesos registrados; cifrado en tránsito y en reposo | Pruebas de seguridad y revisión de logs |
+| **CU-25** | Proteger y auditar el acceso a datos clínicos | Seguridad | 30 % | 0 accesos sin autenticación y rol; 100 % de accesos registrados; cifrado en tránsito y en reposo | Pruebas de seguridad y revisión de logs |
 | **CU-26** | Garantizar la continuidad del servicio | Fiabilidad | 25 % | Disponibilidad ≥ 99,9 % mensual; recuperación < 15 min; | Monitorización y prueba de recuperación |
 | **CU-27** | Interoperar con sistemas hospitalarios | Compatibilidad | 20 % | Conformidad con DICOM, HL7 y FHIR; intercambio con HCE, RIS/PACS y SSO sin pérdida de datos | Pruebas de integración con simuladores |
 | **CU-28** | Usar el sistema desde distintas plataformas | Portabilidad | 10 % | Misma funcionalidad en web, escritorio (Windows/Linux/Mac) y móvil (Android/iOS) sobre un único contrato de servidor | Pruebas por plataforma |
@@ -114,12 +114,13 @@ Siguiendo el enfoque *quality by design* y el modelo de calidad ISO 25010, los r
 
 ### 🗓️ Asignación a iteraciones
 
-| Caso de uso de calidad | Iteración | Motivo |
-| ---------------------- | --------- | ------ |
-| CU-25, CU-29 | I1 (línea base arquitectónica) | Condicionan la arquitectura, los módulos y los contratos desde el inicio |
-| CU-27 | I11 (integración con sistemas externos) | Se implementa junto a CU-20 |
-| CU-26, CU-28 | Verificación al final de cada ola y en I12 | Se comprueban sobre el sistema integrado |
-
+| Caso de uso de calidad | Iteración | Horas |
+| ---------------------- | --------- | ----- |
+| CU-25 | It1 (CU-22, CU-18) e It7 (CU-19) | 6 |
+| CU-27 | It1 (CU-20), It2 (CU-09, CU-23) e ItN | 9 |
+| CU-29 | It0 y cada iteración | 6,5 |
+| CU-26 | ItN | 4 |
+| CU-28 | ItN | 6 |
 ---
 
 # 📱 Arquitectura Funcional y Modelado UML - Módulo Cliente (SESCAM)
