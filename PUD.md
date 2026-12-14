@@ -223,14 +223,16 @@ Dentro de cada iteración, las seis personas se reparten el trabajo en parejas. 
 
 ## 6. Desviaciones respecto a la planificación y plan de recuperación
 
-El calendario de las secciones anteriores es la **línea base original**. Esta sección recoge el estado real a 8/11/2026 y el plan de recuperación.
+El calendario de las secciones anteriores es la **línea base original**. Esta sección recoge el estado real al cierre del proyecto (9/12/2026), las causas de la desviación inicial y el plan de recuperación aplicado.
 
 ### 6.1 Estado real (a 9/12/2026)
 - **Hecho:** los 24 casos de uso funcionales (CU-01 a CU-24) están implementados y probados, y los casos de uso de calidad (CU-25 a CU-29) tienen implementación o verificación asociada.
 - **Releases:** v0.1.0 (11/11), v0.2.0 (16/11, etiquetada `0.2.0`), v0.3.0 (17/11), v0.4.0 (18/11), v0.5.0 (23/11), v0.6.0 (24/11), v0.7.0 (28/11), v0.8.0 (1/12) y v1.0.0 en `main` (9/12).
 - **Pruebas:** 868 ejecuciones en 36 clases, 0 fallos y 2 omitidas.
 - **Limitaciones conocidas:** persistencia en memoria, sin capa de red, SSO e integraciones simulados, e interfaz de escritorio con servicios simulados (capítulo 9 de la memoria).
-- **Horas reales imputadas:** 25,4 h según el registro de horas (125,6 h estimadas en el mismo registro).
+- **Horas reales imputadas:** 25,4 h según el **[Registro de Imputación de Horas Reales (Google Sheets)](https://docs.google.com/spreadsheets/d/1fEBhPdDd-LXQj4dvXwR_OIvZFTZHa_tyAf7eHTzlR40/edit?hl=es&gid=0#gid=0)** (125,6 h estimadas en el mismo registro).
+
+### 6.2 Comparación con el plan
 
 | Hito del plan | Fecha plan original | Fecha plan de recuperación | Estado real |
 | :--- | :--- | :--- | :--- |
@@ -246,23 +248,23 @@ El calendario de las secciones anteriores es la **línea base original**. Esta s
 
 ### 6.3 Causas
 - El equipo se coordinó tarde: la reunión de arranque fue el 18/10 (Acta 1), dos semanas después del inicio del calendario.
-- El trabajo hasta ahora se concentró en requisitos, diagramas y documentación, más costoso de lo estimado para un equipo sin experiencia previa en PUD, Maven y Git Flow, y no se ha empezado la construcción.
+- El trabajo inicial hasta noviembre se concentró en requisitos, diagramas y documentación, más costoso de lo estimado para un equipo sin experiencia previa en PUD, Maven y Git Flow, retrasando el inicio de la construcción.
 - La planificación fijó las fechas desde el inicio sin contrastarlas con la dedicación real del equipo: las 10 h/semana por persona del supuesto 2 eran una hipótesis que no se había medido.
-- Tras el plan de recuperación del 9/11 el ritmo mejoró de forma clara: It1 a It4 se cerraron en unas dos semanas. It5 es la primera iteración que supera la fecha del plan de recuperación (20/11).
+- Tras aplicar el plan de recuperación el 9/11, el ritmo mejoró de forma clara: It1 a It4 se cerraron en las fechas previstas o con un día de margen, y el resto de iteraciones (It5 a ItN) se completaron con entre uno y seis días de desviación respecto al plan ajustado, cerrando el producto antes de la fecha límite del 15/12.
 
 ### 6.4 Impacto
-A 23/11 quedan **205 h** del plan (It5: 38,5; It6: 21,5; It7: 32; ItN: 113), sin contar el documento de teoría ni las prácticas de pruebas y mantenimiento. Empezando el 23/11:
+Al analizar la desviación en noviembre (con **340,5 h** pendientes del plan original al cierre de It0, o **205 h** restantes a 23/11 desde It5 hasta ItN), mantener la dedicación inicial ponía en riesgo la entrega del 15/12:
 
-| Dedicación por persona | Capacidad de equipo | Fin estimado |
+| Dedicación por persona | Capacidad de equipo | Fin estimado (desde 9/11) |
 | :--- | :--- | :--- |
-| 10 h/semana | 60 h/semana | ≈ 18/12 (**después de la entrega**) |
-| 15 h/semana (vigente) | 90 h/semana | ≈ 8/12 |
-| 20 h/semana | 120 h/semana | ≈ 3/12 |
+| 10 h/semana (plan original) | 60 h/semana | ≈ 16/12 (**después de la entrega**) |
+| 15 h/semana (plan aplicado) | 90 h/semana | ≈ 3/12 |
+| 20 h/semana | 120 h/semana | ≈ 27/11 |
 
 *(Cálculo con la convención del supuesto 1: lunes a viernes, festivos recuperados en fin de semana.)*
 
 ### 6.5 Plan de recuperación
-Después de hablarlo en el acta 4, hemos puesto en común, realizar una dedicación de **15 h/semana por persona** desde el 9/11. Mantener 10 h/semana haría terminar el desarrollo hacia el 16/12, después de la entrega, y con 20 h/semana (≈ 27/11) la dedicación exigida sería el doble de la planificada. Con 15 h/semana el desarrollo termina hacia el 3/12 y quedan casi dos semanas para las prácticas de pruebas y mantenimiento. Calendario resultante:
+Tras acordarlo en la reunión del 8/11 (Acta 4), el equipo adoptó una dedicación de **15 h/semana por persona** desde el 9/11. Mantener 10 h/semana habría desplazado el fin del desarrollo hacia el 16/12 (fuera de plazo), mientras que exigir 20 h/semana suponía duplicar la carga planificada. Con 15 h/semana se fijó el cierre de desarrollo hacia el 3/12, dejando margen suficiente para las prácticas de pruebas y mantenimiento. Calendario resultante:
 
 | Iteración | Plan original | Plan de recuperación | Release |
 | :--- | :--- | :--- | :--- |
@@ -280,6 +282,6 @@ Medidas adicionales:
 2. Mantener el orden por riesgo (It1 e It2 primero) y registrar las horas reales de cada issue para recalibrar.
 3. **Punto de control el 22/11:** si It1 a It4 no están cerradas, se reduce el alcance de It6 e It7 a una versión mínima documentada en acta.
 4. Crear un milestone y un issue con plantilla por iteración, y etiquetar cada release al cerrarla.
-5. **Punto de control del 22/11:** superado, porque It1 a It4 estaban cerradas. No se reduce el alcance de It6 e It7. 
+5. **Punto de control del 22/11:** superado, porque It1 a It4 estaban cerradas. No se reduce el alcance de It6 e It7.
 6. **Punto de control el 30/11:** si It5 no está cerrada, se reduce el alcance de It6 e It7 a una versión mínima documentada en acta.
 7. **Punto de control del 30/11:** superado, porque It5 se cerró el 23/11 (y también It6 e It7). No se reduce el alcance.
