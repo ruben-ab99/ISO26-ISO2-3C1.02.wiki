@@ -242,7 +242,7 @@ El calendario de las secciones anteriores es la **línea base original**. Esta s
 | It5 (v0.5.0) | 30/10 | 20/11 | ✅ Cerrada el 23/11 |
 | It6 (v0.6.0) | 3/11 | 23/11 | ✅ Cerrada el 24/11 |
 | It7 (v0.7.0) | 5/11 | 25/11 | ✅ Cerrada el 28/11 |
-| ItN (v1.0.0) | 19/11 | 3/12 | 🔄 En curso (CU-26, CU-27 y la interfaz JavaFX fusionados el 30/11; faltan CU-28, integración, despliegue, manual y releases) |
+| ItN (v1.0.0) | 19/11 | 3/12 | ✅ Cerrada el 09/12 |
 
 ### 6.3 Causas
 - El equipo se coordinó tarde: la reunión de arranque fue el 18/10 (Acta 1), dos semanas después del inicio del calendario.
