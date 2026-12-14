@@ -48,11 +48,13 @@ En esta wiki se documenta el ciclo de vida completo del sistema de gestión de p
 | **[Tablero Kanban (GitHub Projects)](https://github.com/users/ruben-ab99/projects/3)** | **[Informes de pruebas](Informes-de-pruebas)** | **[Autoevaluación y experiencia](Autoevaluacion-y-experiencia)** |
 | *Estado en tiempo real de issues y PRs* | *Resultados de Surefire y cobertura JaCoCo* | *Reflexión individual del equipo* |
 
+* ⏱️ **[Registro de Imputación de Horas Reales (Google Sheets)](https://docs.google.com/spreadsheets/d/1fEBhPdDd-LXQj4dvXwR_OIvZFTZHa_tyAf7eHTzlR40/edit?hl=es&gid=0#gid=0)** — *Desglose por iteración, caso de uso, integrante y horas estimadas vs. reales.*
+
 ---
 
 ## 🧪 SEGUNDA PARTE: PRUEBAS Y MANTENIMIENTO (ET.02)
 
-* **[Parte Testing](Parte-Testing-(Trabajo-Teoríco-2)):** Repositorios independientes (`P1`, `P2`, `P3`), reparto rotativo por parejas y checklist de entrega de pruebas unitarias e informes JaCoCo.
+- **[Parte Testing](Parte-Testing-(Trabajo-Teoríco-2)):** Repositorios independientes (`P1`, `P2`, `P3`), reparto rotativo por parejas y checklist de entrega de pruebas unitarias e informes JaCoCo.
 
 ---
 
