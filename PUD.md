@@ -225,21 +225,12 @@ Dentro de cada iteración, las seis personas se reparten el trabajo en parejas. 
 
 El calendario de las secciones anteriores es la **línea base original**. Esta sección recoge el estado real a 8/11/2026 y el plan de recuperación.
 
-### 6.1 Estado real (a 30/11/2026)
-- **Hecho:**
-  - It0: requisitos y casos de uso (CU-01 a CU-29), diagramas, planes de gestión, estructura Maven multimódulo (issue #3, PR #5), integración continua y registro de decisiones (ADR-001 a ADR-012).
-  - It1 (v0.1.0): CU-22, CU-18 y CU-20.
-  - It2 (v0.2.0, línea base): CU-09, CU-10 y CU-23.
-  - It3 (v0.3.0): CU-24, CU-17 y CU-12.
-  - It4 (v0.4.0): CU-02, CU-13, CU-14 y CU-15.
-  - It5 (v0.5.0): CU-06, CU-07, CU-08 y CU-05.
-  - It6 (v0.6.0): CU-01, CU-03 y CU-04.
-  - It7 (v0.7.0, 28/11): CU-19 (con las pruebas de seguridad de CU-25), CU-11, CU-16 y CU-21 (PRs #98, #99, #101 y #103).
-  - ItN (30/11): controladores del módulo `cliente` y paso de todos los módulos a `1.0.0-SNAPSHOT` (issue #108, PR #109), primera versión de la interfaz gráfica JavaFX del cliente (issue #110, PR #115), CU-26 fiabilidad (issue #111, PR #112) y CU-27 compatibilidad (issue #113, PR #114).
-  - En total, los 24 CU funcionales, con informes de Surefire, JaCoCo y site configurados en Maven (resultados en [Informes de pruebas](Informes-de-pruebas)): 853 tests (845 en `servidor` y 8 en `cliente`), 0 fallos, 97,4 % de cobertura de líneas en `servidor`.
-- **En curso:** ItN (integración y despliegue), incluida la integración final de la interfaz de usuario del cliente.
-- **Pendiente:** CU-28 portabilidad; pruebas de integración y de sistema; empaquetado y despliegue; manual de usuario; releases v1.0.0-rc.1 (prevista el 30/11) y v1.0.0 con su rama `release/x.y.z` y el pom padre sin `-SNAPSHOT`; parte de pruebas y mantenimiento (ET.02, entrega el 15/12).
-- **Horas reales imputadas:** 60
+### 6.1 Estado real (a 9/12/2026)
+- **Hecho:** los 24 casos de uso funcionales (CU-01 a CU-24) están implementados y probados, y los casos de uso de calidad (CU-25 a CU-29) tienen implementación o verificación asociada.
+- **Releases:** v0.1.0 (11/11), v0.2.0 (16/11, etiquetada `0.2.0`), v0.3.0 (17/11), v0.4.0 (18/11), v0.5.0 (23/11), v0.6.0 (24/11), v0.7.0 (28/11), v0.8.0 (1/12) y v1.0.0 en `main` (9/12).
+- **Pruebas:** 868 ejecuciones en 36 clases, 0 fallos y 2 omitidas.
+- **Limitaciones conocidas:** persistencia en memoria, sin capa de red, SSO e integraciones simulados, e interfaz de escritorio con servicios simulados (capítulo 9 de la memoria).
+- **Horas reales imputadas:** 25,4 h según el registro de horas (125,6 h estimadas en el mismo registro).
 
 | Hito del plan | Fecha plan original | Fecha plan de recuperación | Estado real |
 | :--- | :--- | :--- | :--- |
